@@ -48,7 +48,7 @@ SITL keeps its configuration in `eeprom.bin` in the current directory.
 | UDP 9001 | SITL to RealFlight | Raw PWM outputs.                               |
 | UDP 9002 | SITL to Gazebo     | Motor speeds, 0.0 to 1.0.                      |
 | UDP 9003 | Simulator to SITL  | FDM state (IMU, position, velocity, pressure). |
-| UDP 9004 | Simulator to SITL  | RC channels.                                   |
+| UDP 9004 | Simulator to SITL  | RC channels, RSSI and link quality.            |
 | TCP 5761 | Both               | UART1 (MSP and CLI). UART*n* is TCP 5760+_n_.  |
 
 ### FDM Packet (UDP 9003)
@@ -62,7 +62,35 @@ typedef struct {
     double velocity_xyz[3];                 // m/s, ENU (east, north, up)
     double position_xyz[3];                 // longitude, latitude, altitude (m)
     double pressure;                        // Pa
+    // Optional: a packet can stop after any field from here on
+    double battery_voltage;                 // V, < 0: not simulated
+    double battery_current;                 // A, < 0: not simulated
+    double pitot_pressure;                  // Pa, differential pressure along the nose
+    double magnetic_field_xyz[3];           // gauss, FRD body frame; 0, 0, 0: not simulated
 } fdm_packet;
+```
+
+The fields after `pressure` are optional. A packet can stop after any of them, and SITL uses "not simulated" for the fields that are not in the packet. The packet length must be a multiple of 8 bytes. SITL uses the magnetic field only if all three values are in the packet.
+
+| Field                | Unit                                         | Not simulated | Setting                    |
+| -------------------- | -------------------------------------------- | ------------- | -------------------------- |
+| `battery_voltage`    | V                                            | < 0           | `battery_meter = ADC`      |
+| `battery_current`    | A                                            | < 0           | `current_meter = ADC`      |
+| `pitot_pressure`     | Pa                                           | 0             | `pitot_hardware = VIRTUAL` |
+| `magnetic_field_xyz` | gauss, FRD (forward, right, down) body frame | 0, 0, 0       | Virtual magnetometer       |
+
+- SITL changes the battery values to ADC samples. Thus the meters use `vbat_scale`, `ibata_scale` and the other ADC settings. With the default settings, the meters read up to 36.3 V and 82.5 A.
+- The pitot sets its zero from its first sample at rest, the same as a real sensor. A value that is not a number, or that is 1,000,000 Pa or more, reads 0.
+- If there is no magnetic field, the virtual magnetometer calculates a field from the attitude.
+
+A Python example:
+
+```python
+import socket, struct
+
+fdm = struct.pack('<18d', t, *gyro_rpy, *accel_xyz, *quat_wxyz, *velocity_enu, *position, pressure)
+fdm += struct.pack('<6d', volts, amps, pitot_pa, *field_frd)  # optional
+socket.socket(socket.AF_INET, socket.SOCK_DGRAM).sendto(fdm, ('127.0.0.1', 9003))
 ```
 
 With virtual GPS, `position_xyz` holds longitude, latitude and altitude. The altitude is AMSL. The Gazebo bridge mirrors latitude and longitude around the first packet. SITL removes this mirror. If the latitude or longitude is out of range, SITL sets the GPS to no fix.
@@ -73,8 +101,13 @@ With virtual GPS, `position_xyz` holds longitude, latitude and altitude. The alt
 typedef struct {
     double timestamp;       // seconds
     uint16_t channels[16];  // 1000 to 2000
+    // Optional: a packet can stop after any field from here on
+    float rssi;             // percent, < 0: not simulated
+    float link_quality;     // percent, < 0: not simulated
 } rc_packet;
 ```
+
+The packet length must be a multiple of 4 bytes. If no other source is set, SITL uses `rssi` as the RSSI and `link_quality` as the link quality. Both go to 0 when the RC packets stop for 0.5 s.
 
 ## Test With the SITL Harness
 
