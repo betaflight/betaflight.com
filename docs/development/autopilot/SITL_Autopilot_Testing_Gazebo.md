@@ -70,7 +70,7 @@ typedef struct {
 } fdm_packet;
 ```
 
-The fields after `pressure` are optional. A packet can stop after any of them, and SITL uses "not simulated" for the fields that are not in the packet. The packet length must be a multiple of 8 bytes. SITL uses the magnetic field only if all three values are in the packet.
+The fields after `pressure` are optional. They need a firmware with [betaflight#16117](https://github.com/betaflight/betaflight/pull/16117). A packet can stop after any of them, and SITL uses "not simulated" for the fields that are not in the packet. The packet length must be a multiple of 8 bytes. SITL uses the magnetic field only if all three values are in the packet.
 
 | Field                | Unit                                         | Not simulated | Setting                    |
 | -------------------- | -------------------------------------------- | ------------- | -------------------------- |
@@ -107,7 +107,9 @@ typedef struct {
 } rc_packet;
 ```
 
-The packet length must be a multiple of 4 bytes. If no other source is set, SITL uses `rssi` as the RSSI and `link_quality` as the link quality. Both go to 0 when the RC packets stop for 0.5 s.
+The packet length must be a multiple of 4 bytes. If no other source is set, SITL uses `rssi` as the RSSI and `link_quality` as the link quality. A value < 0 keeps the last value. Both go to 0 when the RC packets stop for 0.5 s.
+
+Link quality needs a SITL build with the OSD (`OPTIONS=ENABLE_SITL_OSD=1`, from [betaflight#16116](https://github.com/betaflight/betaflight/pull/16116)). The default build has no OSD and ignores `link_quality`.
 
 ## Test With the SITL Harness
 
