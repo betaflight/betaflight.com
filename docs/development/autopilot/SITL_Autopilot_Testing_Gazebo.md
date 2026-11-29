@@ -107,7 +107,7 @@ typedef struct {
 } rc_packet;
 ```
 
-The packet length must be a multiple of 4 bytes. If no other source is set, SITL uses `rssi` as the RSSI and `link_quality` as the link quality. A value < 0 keeps the last value sent. Both go to 0 when the RC packets stop for 0.5 s.
+The packet length must be a multiple of 4 bytes. If no other source is set, SITL uses `rssi` as the RSSI and `link_quality` as the link quality. A value < 0 keeps the current value. Both go to 0 when the RC packets stop for 0.5 s.
 
 Link quality needs a firmware with [betaflight#16117](https://github.com/betaflight/betaflight/pull/16117) and a SITL build with the OSD (`OPTIONS=ENABLE_SITL_OSD=1`, from [betaflight#16116](https://github.com/betaflight/betaflight/pull/16116)). The default build has no OSD and ignores `link_quality`.
 
