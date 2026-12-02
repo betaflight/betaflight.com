@@ -78,7 +78,7 @@ On wing builds with API 1.49 firmware, the PID Tuning tab has a new **Wing Setti
 
 The app supports **pitot (airspeed) sensors**. The Sensors tab shows airspeed. The Blackbox tab can log it. The OSD tab has an airspeed element when the firmware includes the Pitot build option.
 
-The Blackbox Viewer header panels show the wing configuration: the Wing group, the S term, SPA, TPA and the speed curve. The header table also shows the RPM filter weights.
+The Blackbox Viewer header panels show the wing configuration: the Wing group, the S term, SPA, TPA and the speed curve, with the reference-speed curve settings. The header table also shows the RPM filter weights.
 
 ### 1.3 DroneCAN Setup Without the CLI
 
@@ -107,9 +107,9 @@ The Blackbox Viewer header panels show the wing configuration: the Wing group, t
 The Tauri-based iOS TestFlight build from 2026.6 will not get updates. To use the new native app, [join the public beta on TestFlight](https://testflight.apple.com/join/E6bH9Rcf).
 :::
 
-**Android** has one app, built on Capacitor, with the application ID `com.betaflight.android`. It will be available on **Google Play** after the release. The signed APK is on each GitHub release and on [downloads.betaflight.com](https://downloads.betaflight.com). The new app does not replace an old Android install. Install the new app, then remove the old app.
+**Android** has a new **native Android app** on **Google Play**, with the application ID `com.betaflight.android`. The app is also available as a signed APK, built on Capacitor, on each GitHub release and on [downloads.betaflight.com](https://downloads.betaflight.com). The APK has its own application ID, `com.betaflight.android.capacitor`, so you can install it next to the Google Play app. These apps do not replace an old Android install. Install a new app, then remove the old app.
 
-On Android, and in a browser on a phone, the app has a new **phone layout**. The sidebar and status bar float over a full-screen view, and the layout stays clear of the system bars. A floating connect button and a top bar give access to the connection. The tab toolbar (for example **Save** and **Refresh**) stays above the floating status bar.
+In the Android APK, and in a browser on a phone, the app has a new **phone layout**. The sidebar and status bar float over a full-screen view, and the layout stays clear of the system bars. A floating connect button and a top bar give access to the connection. The tab toolbar (for example **Save** and **Refresh**) stays above the floating status bar.
 
 ### 1.6 Desktop App and Downloads
 
@@ -125,6 +125,10 @@ On Android, and in a browser on a phone, the app has a new **phone layout**. The
 The Blackbox Viewer is now fully part of the app. The standalone Blackbox Explorer is retired. The [blackbox-log-viewer](https://github.com/betaflight/blackbox-log-viewer) repository is frozen and will be archived on 1 December 2026.
 
 * **3D flight path:** a 3D panel shows the GPS track over OpenStreetMap or satellite tiles. The colour of the track shows altitude. Click the path to go to that point in the log. Follow mode keeps the craft at the centre. This needs GPS. Barometer, attitude and magnetometer data make it better
+* **3D terrain:** the 3D panel can put the map or satellite image on the real ground height. You do not need an API key. The vertical lines from the path go down to the ground, and the readout shows the height above ground (AGL). Other buttons colour the path by ground speed (with a legend), and take the path height from GPS, not from the barometer
+* **Touch control:** on a phone or tablet, pinch with two fingers to zoom the graph. Drag with one finger to move through the log
+* **Narrow screens:** at a width of 900 px or less, an **Actions** menu holds the export, settings, keyboard shortcut and full screen controls
+* **Units:** speed and altitude use the display units of the app (see [Other App Changes](#116-other-app-changes)). GPS distances use the same unit as altitude. To show speed in m/s, use the **Speed in m/s** switch in the viewer settings. Exported workspaces record their units
 * **Export Video:** make an MP4 or WebM video of the selected range or the full log. The video includes the graph, sticks, craft and analyser
 * **Full screen:** press `F` to show the viewer over the sidebar and status bar. Press `Esc` to go back
 * **Logs stay loaded** when you go to a different tab and come back
@@ -156,12 +160,12 @@ The Blackbox Viewer is now fully part of the app. The standalone Blackbox Explor
 
 ### 1.10 Flight Plan
 
-* **Units:** select metric (m, km/h, km) or imperial (ft, knots, nautical miles). The stored waypoints do not change
+* **Units:** the Flight Plan tab uses the display units of the app (see [Other App Changes](#116-other-app-changes)). Imperial uses ft, mph and mi. The stored waypoints do not change
 * **Location consent:** if the browser cannot give a location, the app asks before it finds your location from your IP address
 
 ### 1.11 Account Deletion
 
-You can delete your Betaflight account from the User Profile tab, or at [app.betaflight.com/delete](https://app.betaflight.com/delete). This deletes your profile, passkeys, sign-in tokens and cloud backups.
+You can delete your Betaflight account from the User Profile tab, or at [app.betaflight.com/delete](https://app.betaflight.com/delete). To confirm, type the email address of your account. This deletes your profile, passkeys, sign-in tokens and cloud backups.
 
 ### 1.12 Languages and Right-to-Left Layout
 
@@ -193,6 +197,8 @@ Almost all of the app source is now **TypeScript**, and CI does a type check. Al
 ### 1.16 Other App Changes
 
 * **Settings menu:** a gear button next to your avatar at the bottom of the sidebar opens a menu with Options, Log, dark mode and Expert Mode. It replaces the separate icons
+* **Display units:** in Options, select **Metric**, **Imperial** or **British** (mph, with metres and °C). The setting applies to Flight Plan, Preflight, GPS, sensor graphs, telemetry and the Blackbox Viewer. Flight controller settings and OSD units do not change
+* **Unsaved changes:** when you leave a tab that has changes that are not saved, the app asks you what to do. You can save the changes, leave without saving, or stay on the tab
 * **Log panel:** the log opens in a floating panel. You can move and resize it, and continue to use the app. The pop-out button shows the log in a separate window (not on Android)
 * **Physical units on the PID Tuning tab:** a row under the PID table shows each gain in physical units. P is the motor output (%) for a rate error of 100 deg/s. I is the reset time (ms). D, D Max and FF are the lead time (ms) relative to P. TPA, sag compensation and mixing change these values in flight
 * **Preflight tab:** a light timeline replaces the Flight Window tiles. It shows night, blue hour, golden hour, daylight, sunrise, sunset and the current time, in the time zone of the forecast location. Hover over or tap a segment to see its times
@@ -201,6 +207,8 @@ Almost all of the app source is now **TypeScript**, and CI does a type check. Al
 * **Integrated Yaw** does not show on API 1.49 and later, because the firmware no longer has it
 * **OSD:** compact CRSF link quality variant and the airspeed element (Pitot builds only). The preview updates when you change an element variant
 * **WP CAPTURE** mode has help text on the Modes tab
+* **Failsafe tab:** the Stage 1 channel badges show the range of each mode on that channel. A channel that a servo forwards shows the servo number and its output range
+* **OSD font:** the FBsmallone font has more symbols, for example the motor diagnostics bars and the graphical battery
 * **Radio emulator:** the sticks popup on the Receiver tab follows the app theme
 * **Light mode:** soft buttons have more contrast (WCAG AA). Theme colours are the same in all tabs
 * **Tab layout:** sections, buttons and scales are the same in all tabs. The save buttons have the same labels in all tabs. During a save or a flash, the other buttons are disabled, but the motor **Stop** button stays available
@@ -211,7 +219,11 @@ Almost all of the app source is now **TypeScript**, and CI does a type check. Al
 ### 1.17 App Bug Fixes
 
 * **Motor test safety:** the motor test now stops the motors when you go to a different browser tab or minimise the window. Before, the motors continued at the last value
-* Fixed the Motors tab mouse wheel. It now changes a motor only when its slider is selected. Before, the wheel changed each motor that the pointer moved across
+* Fixed the Motors tab mouse wheel. It now changes a motor only when its slider is selected. Before, the wheel changed each motor that the pointer moved across. The motor sliders no longer show a value tooltip, because the tooltip stopped the mouse wheel
+* Fixed motor output reordering after an emergency stop. Before, when you started the reorder again, the diagram did not operate and you could not complete the reorder
+* Fixed the filter slider switches on the PID Tuning tab. When you switch a gyro or D-term filter slider on, the cutoffs change to the slider values immediately. When you switch it off before you save, the manual cutoffs come back. Before, a late reply from the flight controller could switch the slider on again
+* Fixed the Firmware Flasher load buttons. After a flash, **Load Firmware [Online]** and **Load Firmware [Local]** operate again. A DFU flash that starts while the previous flash is not complete no longer stops the tab
+* Fixed the help text for the USER1 to USER4 modes on the Modes tab. Before, some board labels gave no help text or the wrong help text
 * Fixed the current display for a small negative current at rest (sensor offset). It now shows, for example, -0.02 A. Before, it showed 655.34 A
 * Fixed the LED Strip tab. LED settings from one flight controller are no longer written to the next flight controller that you connect. Save is disabled when the LED data is not complete. A colour slider on a Basic LED build no longer causes an error
 * Fixed the Octo Flat + motor order diagram. The motor numbers were 45 degrees out
@@ -506,6 +518,12 @@ The **STM32H753** is now a build target, with 2 MB flash.
 * **FDCAN** on STM32C562 and STM32C5A3
 * **Camera control** on C5 and N6 boards with a camera-control pin
 * Correct SPI clock for the 144 MHz bus clock
+* **UART6** on STM32C591 and STM32C5A3, and **UART7** on STM32C5A3
+* **Beeper** on all C5 targets. Before, the beeper was not in the build
+* **LPUART1**, **ESC serial**, **USB HID** (joystick for simulators) and **USB cable detection** on all C5 targets
+* **SPI DMA** on STM32C591 and STM32C5A3
+* **PWM output and PWM or PPM receiver input** now operate. Before, PWM, OneShot and Multishot motors, servos, the PWM beeper, camera control and PWM or PPM receivers did not operate on C5. DShot was not affected
+* **Reboot to bootloader** (`bl` in the CLI, or from the app) now operates. Before, only the BOOT button operated. Reboot to USB mass storage (`msc`) also operates now
 
 #### STM32N6
 
@@ -538,6 +556,7 @@ These fixes come from STMicroelectronics:
 
 * **ExpressLRS SPI receivers on AT32F435** boards
 * **STM32F765** MCU target. Boards can use the UART pins that only F76x processors have
+* **STM32H562:** the SPI buses (gyro, OSD and flash) now use DMA, and GPIO port G is available. Before, the SPI buses on H562 boards operated without DMA
 * **STM32H7 SPI6** now uses DMA (through BDMA). Before, SPI6 operated without DMA
 * **RISC-V (ESP32, CH32):** more fixes for unaligned memory access, in blackbox download through MSP and in SRXL2 receivers
 * **X32M7:** removing the SD card no longer causes long delays. ADC initialisation no longer stops, and SPI gyros are detected correctly
@@ -687,6 +706,7 @@ Standard builds **cannot arm through MAVLink**. A GCS can disarm, change mode, r
 * **IMU heading from GPS course:** the attitude initialisation from the GPS course used the wrong sign. Fixed
 * **Anti-gravity in crash flip:** while crash flip was active, the anti-gravity value increased on each loop until it was not a valid number. The roll and pitch P and I terms then became invalid. Fixed
 * **GPS Rescue descent distance:** a value of 0 through MSP made the rescue hover above home. The firmware now limits it to 5 m to 500 m
+* **Wing TPA basic speed model:** the calculation of the maximum speed was incorrect, so the maximum speed was too low. In a fast dive, the TPA speed value could stay at its limit. Fixed
 
 **Buses, DMA and motors**
 
@@ -703,6 +723,7 @@ Standard builds **cannot arm through MAVLink**. A GCS can disarm, change mode, r
 * **LED strip:** since 2025.12, some LED controllers (for example the BETAFPV NightFire on the Pavo20 Pro) stayed dark. On STM32, APM32 and X32, the firmware sends the full-length frame again
 * **AT32 and APM32 DShot bitbang:** a motor with no timer (for example `resource MOTOR 1 none`) now gives `MOTOR_PIN_CONFLICT`, as on the other platforms. Before, the firmware used a timer that did not exist
 * **AT32F435 startup:** a configuration save during startup (for example after the first gyro detection) could stop the board or cause a hard fault. The firmware now disables interrupts while it erases and writes the configuration flash
+* **H7 and N6 reboot:** a reboot (for example after `save` in the CLI) could stop the board until a power cycle. The firmware now disables interrupts before it disables the caches
 * **Raspberry Pi Pico:** the firmware reserves the ADC pins (battery, current, RSSI) and the OSD pins. It no longer changes them when it sets the unused pins
 
 **Sensors and receivers**
@@ -711,6 +732,8 @@ Standard builds **cannot arm through MAVLink**. A GCS can disarm, change mode, r
 * **LSM6DSO:** a failed read no longer gives incorrect samples
 * Builds with only IIM-42652, only BMP580/581 on SPI, or only 2SMPB-02B on SPI are fixed
 * **GPS:** the baud scan is limited, so it no longer re-initialises the UART again and again. The firmware no longer configures the GPS when no GPS port is open
+* **NMEA GPS:** a 2D fix no longer counts as a GPS fix. The firmware now needs a 3D fix (GSA fix mode 3), as for u-blox. If the receiver does not send GSA, the firmware uses the GGA fix quality
+* **MAVLink receiver:** channels 9 to 18 from `RC_CHANNELS_OVERRIDE` were incorrect. Channel 9 got data that was not a channel value, and channels 10 to 18 moved one position. Fixed
 * **XBus RJ01** receivers decode correctly
 * **SUMD:** the firmware rejects frames with more than 32 channels. Before, such a frame caused a read past the end of the buffer
 * **SX1280 (ELRS SPI)** no longer misses a frequency hop
@@ -720,6 +743,7 @@ Standard builds **cannot arm through MAVLink**. A GCS can disarm, change mode, r
 **Storage**
 
 * The firmware rejects blackbox download requests past the end of the flash
+* **`flash_info`:** when no flash chip is detected, the command shows `Flash not available (no flash chip detected)`. Before, it read invalid memory
 * SD card initialisation gets the full 1 second that the SD specification permits
 * **SDIO SD card:** a card fault could stop the scheduler, and the flight control tasks with it. The firmware now ends a failed transfer and tries again on the next poll. After too many failed resets, it marks the card as not present
 * **W25N NAND flash on QSPI:** after the first blackbox log since power-up, logs were missing or truncated, and the used space went back after a power cycle. Fixed
@@ -852,6 +876,7 @@ This section is for persons who **build Betaflight from source**. It does not af
 * **RC values are normalised:** `rcData` holds channels as -1 to 1. `rcCommand` holds roll, pitch and yaw as -1 to 1 and throttle as 0 to 1. The helpers are in `rx/rx.h`. Settings, MSP, MAVLink and telemetry still use microseconds
 * **Debug field labels:** each `DEBUG_SET()` has a `//!<` label and unit. Unit tests make sure that a debug index has only one meaning. The grammar is in `src/main/build/debug.h`
 * **Tasks:** `TASK_ALTITUDE` is now `TASK_POSITION`. The estimator triggers `TASK_ALTHOLD` and `TASK_POSHOLD`
+* **SITL clock:** packet timing jitter from the simulator no longer makes the SITL clock run too fast. Before, RX and failsafe timers could expire while the simulator link was good
 * **SITL harness:** `src/test/sitl/sitl_harness.py` has a fixed-wing model (`--binary-wing`, build with `-DUSE_WING`) and wing, rescue and heading recovery scenarios
 * **Hardware support policy:** the README gives the purpose of Betaflight and its hardware support policy (manufacturers support their hardware). It sends support questions to Discord. The release schedule is now on the [Betaflight GitHub organisation profile](https://github.com/betaflight). There is no beta phase (Alpha, then Release Candidate, then Release)
 * The old STM32F1 USB VCP stack is removed
@@ -931,11 +956,11 @@ Betaflight 2026.12 is the work of a dedicated community. We thank every contribu
 
 ### Firmware Contributors
 
-Adarsh D, Afloat, Alex Klimaj, Anatol Pomozov, Anton P. Linevich, blckmn, ctzsnooze, Daniil, doggiecode0707, Dominic Clifton, Eric Katzfey, Firat Hajiyev, g945643frankie, GyroGhost, Houston Sasseen, inskr, j-w9, Jan Post, Janick Dort, jianpingwu1, Jim Florrick, Joe Fernandez, Johan Arias, Jordan Peck, Jury D'Ambros, JustStan, Kevin Plaizier, Kyrylo Yakovenko, limiez, LYNHQQ, Mark Haslinghuis, Matthew Banaag, Matthias A. Eckhart, mjs1441, Mohamed A.Taha, msli-dev, nerdCopter, Oskar Neumann, Pavletic, Peter van der Perk, polo, Qutibah Ananzeh, Rami Kronbi, Rob Thomson, RunnyCow, Shiro, somethingjustlike, Soorya_, Steve Evans, Supafly FPV, Thomas Vestergaard, tianrking, Tracy, treston, Vladimir Demidov, Vladimir Sobolev, x4FF3, XCore-labs-coder, XiaoYang Chen, Yaros, Yves, Сергей Цыпанов
+Adarsh D, Afloat, Alex Klimaj, Anatol Pomozov, andrejusafanasjevas, Anton P. Linevich, blckmn, ctzsnooze, Daniil, doggiecode0707, Dominic Clifton, Eric Katzfey, Firat Hajiyev, g945643frankie, GyroGhost, Houston Sasseen, inskr, Ivan Efimov, j-w9, Jacob Dahl, Jan Post, Janick Dort, jianpingwu1, Jim Florrick, Joe Fernandez, Johan Arias, Jordan Peck, Jury D'Ambros, JustStan, Kevin Plaizier, Kyrylo Yakovenko, limiez, LYNHQQ, Mark Haslinghuis, Matthew Banaag, Matthias A. Eckhart, mjs1441, Mohamed A.Taha, msli-dev, nerdCopter, Oskar Neumann, Pavletic, Peter van der Perk, polo, Qutibah Ananzeh, Rami Kronbi, Rob Thomson, RunnyCow, Shiro, somethingjustlike, Soorya_, Steve Evans, Supafly FPV, Thomas Vestergaard, tianrking, Tracy, treston, Vladimir Demidov, Vladimir Sobolev, x4FF3, XCore-labs-coder, XiaoYang Chen, Yaros, Yves, Сергей Цыпанов
 
 ### App Contributors
 
-Adarsh D, Albert Tumanov, Alexander Brevig, Anatol Pomozov, Andy, Atpark, avboivin, BaderFPV, Benjamin Collingwood, blckmn, ChrisRosser, ctzsnooze, Eike Ahmels, guwei, GyroGhost, JayR, jianpingwu1, Jordan Peck, JosephShortt, Jschmiedd, Jury D'Ambros, Lukasz Grzella, Manuel Muehlberger, Mark Haslinghuis, Matt Van Horn, mjs1441, Míguel Ángel Mulero Martínez, nerdCopter, Qutibah Ananzeh, rtlopez, Sam Bai, Supafly FPV, Vitroid, Vladimir Demidov, Vladimir Sobolev, Yaros
+Adarsh D, Albert Tumanov, Alexander Brevig, Anatol Pomozov, Andy, Atpark, avboivin, BaderFPV, Benjamin Collingwood, blckmn, ChrisRosser, ctzsnooze, Eike Ahmels, guwei, GyroGhost, JayR, jianpingwu1, Jordan Peck, JosephShortt, Jschmiedd, Jury D'Ambros, Lukasz Grzella, Manuel Muehlberger, Mark Haslinghuis, Matt Van Horn, mjs1441, Míguel Ángel Mulero Martínez, nerdCopter, Qutibah Ananzeh, rtlopez, Sam Bai, Shoaib Shah, Supafly FPV, Vitroid, Vladimir Demidov, Vladimir Sobolev, Yaros, 小卡塔克
 
 ### Bridge Contributors
 
