@@ -30,7 +30,7 @@ The summary table below lists all MSP codes. The **Command Parameters** section 
 
 <!-- MSP_TABLE_START -->
 
-_Generated from firmware commit: `e9c4c489b1e3327e726a8f7e987835462a8f3d44`_
+_Generated from firmware commit: `43be03a89c8f177091ac76e5bf3ed27909f5e0d7`_
 
 | Command                          | Msg Id | Direction | Fields | Notes                                                                                         |
 | -------------------------------- | ------ | --------- | ------ | --------------------------------------------------------------------------------------------- |
@@ -1497,7 +1497,7 @@ _GPS Rescue angle, returnAltitude, descentDistance, groundSpeed, sanityChecks an
 | 0      | maxAngle              | U16  | 2     | 50                      | AUTOPILOT_MAX_ANGLE_MIN         | AUTOPILOT_MAX_ANGLE_MAX         |                                       |
 | 2      | returnAltitudeM       | U16  | 2     | 30                      | GPS_RESCUE_RETURN_ALT_MIN_M     | GPS_RESCUE_RETURN_ALT_MAX_M     |                                       |
 | 4      | descentDistanceM      | U16  | 2     | 20                      | GPS_RESCUE_DESCENT_DIST_MIN_M   | GPS_RESCUE_DESCENT_DIST_MAX_M   |                                       |
-| 6      | groundSpeedCmS        | U16  | 2     | 750                     | 0                               | GPS_RESCUE_GROUND_SPEED_MAX     |                                       |
+| 6      | groundSpeedCmS        | U16  | 2     | 750                     | 200                             | GPS_RESCUE_GROUND_SPEED_MAX     |                                       |
 | 8      | throttleMin           | U16  | 2     | 1100                    | AUTOPILOT_THROTTLE_MIN_MIN      | AUTOPILOT_THROTTLE_MIN_MAX      |                                       |
 | 10     | throttleMax           | U16  | 2     | 1900                    | AUTOPILOT_THROTTLE_MAX_MIN      | AUTOPILOT_THROTTLE_MAX_MAX      |                                       |
 | 12     | hoverThrottle         | U16  | 2     | 1275                    | 0                               | AUTOPILOT_HOVER_THROTTLE_MAX    |                                       |
@@ -1926,7 +1926,7 @@ _Set GPS Rescue parameters_
 | 0      | maxAngle         | U16  | 2     | 50                      | AUTOPILOT_MAX_ANGLE_MIN         | AUTOPILOT_MAX_ANGLE_MAX         |                                       |
 | 2      | returnAltitudeM  | U16  | 2     | 30                      | GPS_RESCUE_RETURN_ALT_MIN_M     | GPS_RESCUE_RETURN_ALT_MAX_M     |                                       |
 | 4      | descentDistanceM | U16  | 2     | 20                      | GPS_RESCUE_DESCENT_DIST_MIN_M   | GPS_RESCUE_DESCENT_DIST_MAX_M   | 0 makes RESCUE_DESCENT unreachable    |
-| 6      | groundSpeedCmS   | U16  | 2     | 750                     | 0                               | GPS_RESCUE_GROUND_SPEED_MAX     |                                       |
+| 6      | groundSpeedCmS   | U16  | 2     | 750                     | 200                             | GPS_RESCUE_GROUND_SPEED_MAX     |                                       |
 | 8      | throttleMin      | U16  | 2     | 1100                    | AUTOPILOT_THROTTLE_MIN_MIN      | AUTOPILOT_THROTTLE_MIN_MAX      |                                       |
 | 10     | throttleMax      | U16  | 2     | 1900                    | AUTOPILOT_THROTTLE_MAX_MIN      | AUTOPILOT_THROTTLE_MAX_MAX      |                                       |
 | 12     | hoverThrottle    | U16  | 2     | 1275                    | 0                               | AUTOPILOT_HOVER_THROTTLE_MAX    |                                       |

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-19T19:15:21.213Z",
-  "firmwareCommit": "e9c4c489b1e3327e726a8f7e987835462a8f3d44",
+  "generated": "2026-12-02T22:00:40.625Z",
+  "firmwareCommit": "43be03a89c8f177091ac76e5bf3ed27909f5e0d7",
   "source": "scripts/extract-pg-msp.js",
   "pgGroups": [
     {
@@ -9743,7 +9743,7 @@
           "ctype": "U16",
           "bytes": 2,
           "default": "750",
-          "min": "0",
+          "min": "200",
           "max": "GPS_RESCUE_GROUND_SPEED_MAX",
           "settingsType": "UINT16",
           "lookupTable": null,
@@ -12469,7 +12469,7 @@
           "ctype": "U16",
           "bytes": 2,
           "default": "750",
-          "min": "0",
+          "min": "200",
           "max": "GPS_RESCUE_GROUND_SPEED_MAX",
           "settingsType": "UINT16",
           "lookupTable": null,

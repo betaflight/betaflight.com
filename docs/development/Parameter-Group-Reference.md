@@ -17,7 +17,7 @@ node scripts/extract-pg-msp.js --firmware-path <path-to-betaflight-repo>
 
 <!-- PG_TABLE_START -->
 
-_Generated from firmware commit: `e9c4c489b1e3327e726a8f7e987835462a8f3d44`_
+_Generated from firmware commit: `43be03a89c8f177091ac76e5bf3ed27909f5e0d7`_
 
 | ID   | Name                             | Struct Type                  | PG Version            | Source File                          |
 | ---- | -------------------------------- | ---------------------------- | --------------------- | ------------------------------------ |
