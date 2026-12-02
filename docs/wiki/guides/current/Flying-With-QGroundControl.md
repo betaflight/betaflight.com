@@ -1,10 +1,12 @@
 # Flying With QGroundControl
 
-You can fly a multirotor from [QGroundControl](https://qgroundcontrol.com) over one MAVLink radio link. You do not need an RC transmitter. QGroundControl arms the quad, sends the take-off, go-to, mission and land commands, and gives you a virtual joystick. The flight controller sends telemetry back on the same link.
+You can fly a multirotor from a MAVLink ground station over one MAVLink radio link. You do not need an RC transmitter. The ground station arms the quad, sends the take-off, go-to, mission and land commands, and can send sticks from a virtual or USB joystick. The flight controller sends telemetry back on the same link.
 
-:::danger Testing required
+This guide uses [QGroundControl](https://qgroundcontrol.com) for the telemetry, the parameters, arming and the joystick. QGroundControl does not show the take-off, go-to, orbit, pause and land buttons for Betaflight yet, so this guide uses [MAVProxy](https://ardupilot.org/mavproxy/) to send those commands.
 
-GCS control is experimental. We test it in simulation (SITL). Bench test it with the propellers removed before you fly. Keep an RC transmitter bound as a backup for the first flights.
+:::danger Simulation only
+
+GCS control is experimental. We test it only in simulation (SITL). The take-off, go-to, orbit, mission and land commands use the [autopilot](/docs/wiki/guides/current/Flight-Plan-and-Autopilot), which is for simulation only. Do not use them on a real aircraft. You can bench test the link, the parameters and arming with the propellers removed.
 
 :::
 
@@ -124,9 +126,39 @@ The QGroundControl virtual joystick centres the throttle by default. A centred t
 
 :::
 
+## Send Commands With MAVProxy
+
+MAVProxy connects to the radio and forwards the link to QGroundControl, so you can use the two together.
+
+1. Install MAVProxy. Refer to the [MAVProxy installation guide](https://ardupilot.org/mavproxy/docs/getting_started/download_and_installation.html).
+2. Disconnect QGroundControl from the radio.
+3. Start MAVProxy on the port of the radio. For example, for a SiK radio on `/dev/ttyUSB0` at 57600:
+
+   ```
+   mavproxy.py --master=/dev/ttyUSB0 --baudrate=57600 --out=udp:127.0.0.1:14550
+   ```
+
+4. QGroundControl connects automatically on UDP port 14550.
+5. Type the commands in the MAVProxy console.
+
+| Action                           | MAVProxy command                                                                   |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| Arm                              | `arm throttle`                                                                     |
+| Take off to 10 m above home      | `command_int GLOBAL_RELATIVE_ALT NAV_TAKEOFF 0 0 0 0 0 0 2147483647 2147483647 10` |
+| Go to a point at 20 m above home | `command_int GLOBAL_RELATIVE_ALT DO_REPOSITION 0 0 -1 1 0 nan <lat> <lon> 20`      |
+| Pause, continue a mission        | `pause`, `resume`                                                                  |
+| Set the speed to 5 m/s           | `setspeed 5`                                                                       |
+| Land here                        | `command_int GLOBAL_RELATIVE_ALT NAV_LAND 0 0 0 0 0 0 2147483647 2147483647 nan`   |
+| Return to home                   | `long NAV_RETURN_TO_LAUNCH`                                                        |
+| Disarm                           | `disarm`                                                                           |
+
+`<lat>` and `<lon>` are in degrees multiplied by 10<sup>7</sup>. For example, 51.5007° is `515007000`. The value 2147483647 means "no position", so the quad uses its current position.
+
+Do not use the MAVProxy `takeoff` command. The flight controller reads its altitude as above mean sea level, so a small value is below the quad and the flight controller refuses it.
+
 ## Fly
 
-1. Click **Arm**. The flight controller arms only if all arming checks pass, the same as with a transmitter.
+1. Arm from QGroundControl or MAVProxy. The flight controller arms only if all arming checks pass, the same as with a transmitter.
 2. Send a take-off command with a target altitude. The quad climbs in place and then holds its position.
 3. Fly with the commands in the table below.
 4. Send a land command or RTL. When the quad lands, it disarms.
@@ -181,7 +213,7 @@ The default action is `OFF`. Set an action before you fly.
 
 :::
 
-To stop the failsafe, connect QGroundControl again and select a flight mode or RTL. You can also move the sticks of a transmitter, the same as for a receiver failsafe.
+To stop the failsafe, connect the ground station again and select a flight mode or RTL. If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe. The transmitter uses the same radio link, so it does not help when the radio link fails. Then the receiver failsafe starts.
 
 In AUTOPILOT, `ap_rx_loss_policy` also applies. With `CONTINUE`, the quad continues the mission when the link is lost.
 
@@ -201,7 +233,7 @@ A change from QGroundControl goes into RAM only. To keep it after a power cycle,
 
 ## Limits
 
-- QGroundControl does not have a Betaflight vehicle type yet. It shows Betaflight as a generic vehicle. It does not show the flight mode menu or the take-off, go-to, orbit, pause and land buttons. The flight controller accepts the commands from other ground stations and scripts.
+- QGroundControl does not have a Betaflight vehicle type yet. It shows Betaflight as a generic vehicle. It does not show the flight mode menu or the take-off, go-to, orbit, pause and land buttons. Use MAVProxy for these commands. Refer to [Send Commands With MAVProxy](#send-commands-with-mavproxy).
 - Take-off, go-to, orbit, pause and land are for multirotors only.
 - The flight controller does not use geofence items from a mission.
 - The RSSI from `RADIO_STATUS` is correct for ExpressLRS. Other radios can show an incorrect RSSI.
