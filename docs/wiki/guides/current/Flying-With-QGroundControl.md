@@ -135,13 +135,13 @@ MAVProxy connects to the radio and forwards the link to QGroundControl, so you c
 3. Start MAVProxy on the port of the radio. For example, for a SiK radio on `/dev/ttyUSB0` at 57600:
 
    ```
-   mavproxy.py --master=/dev/ttyUSB0 --baudrate=57600 --heartbeat-rate=0 --out=udp:127.0.0.1:14550
+   mavproxy.py --master=/dev/ttyUSB0 --baudrate=57600 --heartbeat-rate=0 --nowait --out=udp:127.0.0.1:14550
    ```
 
 4. QGroundControl connects automatically on UDP port 14550.
 5. Type the commands in the MAVProxy console.
 
-`--heartbeat-rate=0` stops the MAVProxy heartbeats. MAVProxy and QGroundControl both use system ID 255, so the flight controller cannot tell their heartbeats apart. Without this option, MAVProxy keeps the GCS failsafe from starting when QGroundControl stops. MAVProxy still forwards the QGroundControl heartbeats.
+`--heartbeat-rate=0` and `--nowait` stop all the MAVProxy heartbeats, including the one that MAVProxy sends when it starts. The flight controller tells ground stations apart by system ID only, and MAVProxy uses 255, the same as QGroundControl. Without `--heartbeat-rate=0`, MAVProxy keeps the GCS failsafe from starting when QGroundControl stops. Without `--nowait`, the flight controller can lock to MAVProxy before QGroundControl connects. Then it ignores a QGroundControl that uses a different system ID. MAVProxy still forwards the QGroundControl heartbeats.
 
 ### In SITL
 
@@ -157,13 +157,14 @@ Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SIT
    save
    ```
 
-2. Start MAVProxy on UART2 (TCP 5762):
+2. SITL stops after `save`. Start it again from the same directory, so that it reads `eeprom.bin`.
+3. Start MAVProxy on UART2 (TCP 5762):
 
    ```
-   mavproxy.py --master=tcp:127.0.0.1:5762 --heartbeat-rate=0 --out=udp:127.0.0.1:14550
+   mavproxy.py --master=tcp:127.0.0.1:5762 --heartbeat-rate=0 --nowait --out=udp:127.0.0.1:14550
    ```
 
-3. QGroundControl connects automatically on UDP port 14550.
+4. QGroundControl connects automatically on UDP port 14550.
 
 | Action                           | MAVProxy command                                                                   |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
