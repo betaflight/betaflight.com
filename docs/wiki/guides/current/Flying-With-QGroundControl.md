@@ -135,11 +135,35 @@ MAVProxy connects to the radio and forwards the link to QGroundControl, so you c
 3. Start MAVProxy on the port of the radio. For example, for a SiK radio on `/dev/ttyUSB0` at 57600:
 
    ```
-   mavproxy.py --master=/dev/ttyUSB0 --baudrate=57600 --out=udp:127.0.0.1:14550
+   mavproxy.py --master=/dev/ttyUSB0 --baudrate=57600 --heartbeat-rate=0 --out=udp:127.0.0.1:14550
    ```
 
 4. QGroundControl connects automatically on UDP port 14550.
 5. Type the commands in the MAVProxy console.
+
+`--heartbeat-rate=0` stops the MAVProxy heartbeats. MAVProxy and QGroundControl both use system ID 255, so the flight controller cannot tell their heartbeats apart. Without this option, MAVProxy keeps the GCS failsafe from starting when QGroundControl stops. MAVProxy still forwards the QGroundControl heartbeats.
+
+### In SITL
+
+Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SITL](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo). The SITL target includes everything that the build option adds. Each simulated UART is a TCP port: UART*n* is TCP 5760+_n_.
+
+1. In the CLI on UART1 (TCP 5761), set UART2 as the MAVLink receiver:
+
+   ```
+   feature -RX_UDP
+   feature RX_SERIAL
+   set rx_uart = UART2
+   set serialrx_provider = MAVLINK
+   save
+   ```
+
+2. Start MAVProxy on UART2 (TCP 5762):
+
+   ```
+   mavproxy.py --master=tcp:127.0.0.1:5762 --heartbeat-rate=0 --out=udp:127.0.0.1:14550
+   ```
+
+3. QGroundControl connects automatically on UDP port 14550.
 
 | Action                           | MAVProxy command                                                                   |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
