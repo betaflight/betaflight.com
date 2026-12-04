@@ -83,6 +83,10 @@ const config = {
 
   themes: ['@docusaurus/theme-mermaid'],
 
+  customFields: {
+    searchApiUrl: process.env.SEARCH_API_URL ?? 'https://search.betaflight.com',
+  },
+
   headTags: [
     ...preloadFonts.map((file) => ({
       tagName: 'link',

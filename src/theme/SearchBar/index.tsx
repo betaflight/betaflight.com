@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useHistory } from '@docusaurus/router';
-import { FULL_TEXT_SEARCH_AVAILABLE, searchSite, type SearchResult } from '@site/src/components/search/searchSite';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { searchSite, suggestedPages, type SearchResult } from '@site/src/components/search/searchSite';
 import styles from './styles.module.css';
 
 function SearchIcon() {
@@ -17,7 +18,11 @@ export default function SearchBar() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<SearchResult[]>(suggestedPages);
+  const [fallback, setFallback] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const { siteConfig } = useDocusaurusContext();
+  const apiUrl = String(siteConfig.customFields?.searchApiUrl ?? '');
   const [active, setActive] = useState(0);
   const [shortcut, setShortcut] = useState('Ctrl K');
   const history = useHistory();
@@ -57,17 +62,26 @@ export default function SearchBar() {
   }, []);
 
   useEffect(() => {
-    let current = true;
-    searchSite(query).then((found) => {
-      if (current) {
-        setResults(found);
-        setActive(0);
-      }
-    });
+    const controller = new AbortController();
+    setSearching(Boolean(query.trim()));
+    const timer = setTimeout(
+      () => {
+        searchSite(apiUrl, query, controller.signal)
+          .then((response) => {
+            setResults(response.results);
+            setFallback(response.fallback);
+            setActive(0);
+            setSearching(false);
+          })
+          .catch(() => undefined);
+      },
+      query.trim() ? 150 : 0,
+    );
     return () => {
-      current = false;
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [query]);
+  }, [apiUrl, query]);
 
   const go = (result: SearchResult) => {
     close();
@@ -109,7 +123,7 @@ export default function SearchBar() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onInputKeyDown}
-              placeholder={FULL_TEXT_SEARCH_AVAILABLE ? 'Search the documentation' : 'Jump to a page'}
+              placeholder="Search the documentation"
               aria-label="Search"
               aria-controls={listId}
               aria-describedby={`${listId}-hint`}
@@ -125,7 +139,7 @@ export default function SearchBar() {
           </p>
           <ul id={listId} className={styles.results} aria-label="Results" aria-live="polite">
             {results.map((result, index) => (
-              <li key={`${result.section}-${result.title}`} className={styles.result} data-active={index === active}>
+              <li key={`${result.to ?? result.href}-${result.title}`} className={styles.result} data-active={index === active}>
                 <Link
                   to={result.to}
                   href={result.href}
@@ -134,14 +148,17 @@ export default function SearchBar() {
                   onFocus={() => setActive(index)}
                   {...(result.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
-                  <span className={styles.resultTitle}>{result.title}</span>
-                  <span className={styles.resultSection}>{result.section}</span>
+                  <span className={styles.resultHead}>
+                    <span className={styles.resultTitle}>{result.title}</span>
+                    <span className={styles.resultSection}>{result.context}</span>
+                  </span>
+                  {result.description && <span className={styles.resultText}>{result.description}</span>}
                 </Link>
               </li>
             ))}
-            {!results.length && <li className={styles.empty}>No page matches “{query}”. Try the Docs menu.</li>}
+            {!results.length && !searching && <li className={styles.empty}>Nothing matches “{query}”. Try fewer words, or browse the Docs menu.</li>}
           </ul>
-          {!FULL_TEXT_SEARCH_AVAILABLE && <p className={styles.note}>Full documentation search is coming soon. For now, search finds the main pages of the site.</p>}
+          {fallback && <p className={styles.note}>Documentation search is not available right now, so these results only cover the main pages of the site.</p>}
         </div>
       </dialog>
     </>
