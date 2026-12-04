@@ -171,6 +171,7 @@ Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SIT
 | Action                           | MAVProxy command                                                                   |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
 | Arm                              | `arm throttle`                                                                     |
+| Change the flight mode           | `long DO_SET_MODE 1 <mode>`                                                        |
 | Take off to 10 m above home      | `command_int GLOBAL_RELATIVE_ALT NAV_TAKEOFF 0 0 0 0 0 0 2147483647 2147483647 10` |
 | Go to a point at 20 m above home | `command_int GLOBAL_RELATIVE_ALT DO_REPOSITION 0 0 -1 1 0 nan <lat> <lon> 20`      |
 | Pause, continue a mission        | `pause`, `resume`                                                                  |
@@ -178,6 +179,8 @@ Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SIT
 | Land here                        | `command_int GLOBAL_RELATIVE_ALT NAV_LAND 0 0 0 0 0 0 2147483647 2147483647 nan`   |
 | Return to home                   | `long NAV_RETURN_TO_LAUNCH`                                                        |
 | Disarm                           | `disarm`                                                                           |
+
+`<mode>` is the number in [Flight Modes](#flight-modes). MAVProxy shows the mode with an ArduPilot name, which is not the Betaflight mode.
 
 `<lat>` and `<lon>` are in degrees multiplied by 10<sup>7</sup>. For example, 51.5007° is `515007000`. The value 2147483647 means "no position", so the quad uses its current position.
 
@@ -211,19 +214,19 @@ A mission that you upload from QGroundControl becomes the flight plan. Refer to 
 
 ### Flight Modes
 
-| Mode      | Selectable | Notes                                                       |
-| --------- | ---------- | ----------------------------------------------------------- |
-| Acro      | Yes        | Needs a stick source.                                       |
-| Angle     | Yes        | Needs a stick source.                                       |
-| Horizon   | Yes        | Needs a stick source.                                       |
-| Alt Hold  | Yes        |                                                             |
-| Pos Hold  | Yes        |                                                             |
-| Autopilot | Yes        | Flies the mission.                                          |
-| RTL       | Yes        | GPS rescue.                                                 |
-| Guided    | Yes        | Holds at the current position until the next go-to command. |
-| Land      | Yes        | Lands at the current position.                              |
-| Takeoff   | No         | Only the take-off command starts it.                        |
-| Failsafe  | No         | Shows that a failsafe is active.                            |
+| Mode      | Number | Selectable | Notes                                                       |
+| --------- | ------ | ---------- | ----------------------------------------------------------- |
+| Acro      | 0      | Yes        | Needs a stick source.                                       |
+| Angle     | 1      | Yes        | Needs a stick source.                                       |
+| Horizon   | 2      | Yes        | Needs a stick source.                                       |
+| Alt Hold  | 3      | Yes        |                                                             |
+| Pos Hold  | 4      | Yes        |                                                             |
+| Autopilot | 5      | Yes        | Flies the mission.                                          |
+| RTL       | 6      | Yes        | GPS rescue.                                                 |
+| Failsafe  | 7      | No         | Shows that a failsafe is active.                            |
+| Guided    | 8      | Yes        | Holds at the current position until the next go-to command. |
+| Takeoff   | 9      | No         | Only the take-off command starts it.                        |
+| Land      | 10     | Yes        | Lands at the current position.                              |
 
 ## GCS Failsafe
 
@@ -242,14 +245,20 @@ The default action is `OFF`. Set an action before you fly.
 
 With `AUTO-LAND` in altitude hold, the quad slows to `ap_landing_descent_rate` below 10 m.
 
-To stop the failsafe, connect the ground station again and select a flight mode or RTL. If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
+To stop the failsafe, connect the ground station again and change the flight mode, or send a go-to, pause, land or mission start command. `NAV_RETURN_TO_LAUNCH` does not stop the failsafe, so change to the RTL mode instead. QGroundControl cannot send these commands yet, so send them from MAVProxy. Refer to [Limits](#limits). If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
 
 When the radio link fails, the result depends on the stick source:
 
 - No stick source (you fly on QGroundControl alone): the heartbeats stop with the link, and the GCS failsafe starts after `mavlink_gcs_fs_timeout`. With `OFF`, the neutral sticks stop 3 seconds after the last heartbeat, and the receiver failsafe starts.
 - A transmitter or joystick sends sticks on the same link: the sticks stop with the link, and the receiver failsafe starts.
 
-In AUTOPILOT, `ap_rx_loss_policy` also applies. With `CONTINUE`, the quad continues the mission when the link is lost.
+In AUTOPILOT, `ap_rx_loss_policy` applies first, for the GCS failsafe and for the receiver failsafe:
+
+- `DISABLE` (default): the failsafe action applies.
+- `CONTINUE`: the quad continues the mission, whatever `mavlink_gcs_fs_action` is. When the mission ends or stops, the failsafe action applies. With `GPS-RESCUE`, the quad lands at its current position instead.
+- `LAND`: the quad lands at its current position.
+
+The failsafe action is `mavlink_gcs_fs_action`, or `failsafe_procedure` when it is `OFF`.
 
 ## Parameters
 
