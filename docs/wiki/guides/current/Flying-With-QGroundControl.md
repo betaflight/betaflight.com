@@ -118,6 +118,8 @@ When no source sends sticks, the flight controller makes neutral sticks with low
 - QGroundControl sends heartbeats, and
 - the quad is disarmed, or it is in ALT HOLD, POS HOLD, AUTOPILOT or GPS RESCUE.
 
+If QGroundControl stops while the quad flies on these neutral sticks, the neutral sticks continue until the GCS failsafe starts. This does not apply when `mavlink_gcs_fs_action` is `OFF`. Refer to [GCS Failsafe](#gcs-failsafe).
+
 In ANGLE, HORIZON and ACRO the quad needs a stick source. If the sticks stop in these modes, the receiver failsafe starts.
 
 :::note
@@ -238,7 +240,14 @@ The default action is `OFF`. Set an action before you fly.
 
 :::
 
-To stop the failsafe, connect the ground station again and select a flight mode or RTL. If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe. The transmitter uses the same radio link, so it does not help when the radio link fails. Then the receiver failsafe starts.
+With `AUTO-LAND` in altitude hold, the quad slows to `ap_landing_descent_rate` below 10 m.
+
+To stop the failsafe, connect the ground station again and select a flight mode or RTL. If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
+
+When the radio link fails, the result depends on the stick source:
+
+- No stick source (you fly on QGroundControl alone): the heartbeats stop with the link, and the GCS failsafe starts after `mavlink_gcs_fs_timeout`. With `OFF`, the neutral sticks stop 3 seconds after the last heartbeat, and the receiver failsafe starts.
+- A transmitter or joystick sends sticks on the same link: the sticks stop with the link, and the receiver failsafe starts.
 
 In AUTOPILOT, `ap_rx_loss_policy` also applies. With `CONTINUE`, the quad continues the mission when the link is lost.
 
