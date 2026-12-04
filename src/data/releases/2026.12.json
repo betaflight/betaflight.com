@@ -1,0 +1,41 @@
+{
+  "line": "2026.12",
+  "summary": "Per-feature serial ports, a new position estimator, faster GPS Rescue and a Blackbox Viewer that shows your flight in 3D.",
+  "notes": "/docs/wiki/release/Betaflight-2026-12-Release-Notes",
+  "highlights": [
+    {
+      "title": "Each feature picks its own port",
+      "text": "Receiver, VTX, GPS and other features each have their own port setting. The new peripherals command and the Ports tab show every assignment.",
+      "anchor": "per-feature-serial-port-assignment"
+    },
+    {
+      "title": "Kalman filter position estimator",
+      "text": "Combines GPS, barometer, rangefinder, optical flow and accelerometer data for position and altitude.",
+      "anchor": "kalman-filter-position-estimator"
+    },
+    {
+      "title": "Faster GPS Rescue",
+      "text": "A faster, more accurate return home, and heading hold in Position Hold.",
+      "anchor": "gps-rescue-improvements"
+    },
+    {
+      "title": "Blackbox Viewer in 3D",
+      "text": "The app’s Blackbox Viewer adds a 3D flight path and video export.",
+      "anchor": "17-blackbox-viewer"
+    },
+    {
+      "title": "Fixed-wing navigation",
+      "text": "Navigation, launch mode, autoland and pitot airspeed sensors for wings. Experimental.",
+      "anchor": "fixed-wing-navigation-launch-and-autoland-experimental"
+    },
+    {
+      "title": "New platforms",
+      "text": "Initial support for GD32H7, GD32F4, UnicMicro UM32 and WCH CH32H415, plus STM32H753.",
+      "anchor": "22-new-platform-support"
+    }
+  ],
+  "upgrade": {
+    "text": "Many settings go back to their defaults when you upgrade from 2026.6. Save a backup with diff all before you flash, restore it afterwards, then check ports, OSD and PIDs before you fly.",
+    "anchor": "before-you-upgrade"
+  }
+}

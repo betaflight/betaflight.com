@@ -144,6 +144,10 @@ We use eslint and prettier for code formatting.
 
 Husky is configured as a pre-commit hook to run both on commit, make sure it is setup correct and it runns before you commit your code.
 
+## Design System
+
+The homepage, navigation, footer and design tokens are described in [DESIGN.md](./DESIGN.md), along with where to edit homepage content.
+
 ## Contributing Guidelines
 
 Please refer to the [CONTRIBUTING.md](./CONTRIBUTION.md) file for detailed guidelines on how to contribute to Betaflight.

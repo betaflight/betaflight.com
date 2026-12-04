@@ -4,16 +4,12 @@
  * work well for content-centric websites.
  */
 
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-
-/* You can override the default Infima variables here. */
+/* Infima mapped onto the Betaflight tokens in tokens.css */
 :root {
   --ifm-font-size-base: 100%;
-  --ifm-font-family-base: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --ifm-heading-font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ifm-font-family-base: var(--bf-font-body);
+  --ifm-heading-font-family: var(--bf-font-body);
+  --ifm-font-family-monospace: var(--bf-font-mono);
   --ifm-color-primary: #ffbb00;
   --ifm-color-primary-dark: #eea600;
   --ifm-color-primary-darker: #dd9100;
@@ -21,8 +17,14 @@
   --ifm-color-primary-light: #ffc622;
   --ifm-color-primary-lighter: #ffd044;
   --ifm-color-primary-lightest: #ffda66;
-  --ifm-code-font-size: 100%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-link-color: var(--bf-accent-text);
+  --ifm-code-font-size: 92%;
+  --ifm-global-radius: var(--bf-radius-sm);
+  --ifm-navbar-height: var(--bf-nav-h);
+  --ifm-navbar-background-color: rgba(10, 10, 12, 0.92);
+  --ifm-navbar-padding-horizontal: 0;
+  --ifm-navbar-padding-vertical: 0;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
 
   --ifm-color-warning-contrast-background: #ffcc0030 !important;
   --ifm-color-warning-dark: #ffcc00 !important;
@@ -36,13 +38,13 @@
   --ifm-color-success-contrast-background: #87cc5230 !important;
   --ifm-color-success-dark: #87cc52 !important;
 
-  --ifm-background-color: #fff !important;
-
-  --plot-grid-fill: rgba(0, 0, 0, 0.025);
+  --ifm-font-color-base: var(--bf-text);
 }
 
 body {
   font-family: var(--ifm-font-family-base);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 p {
@@ -57,17 +59,14 @@ li {
 }
 
 :root[data-theme='dark'] {
-  --ifm-background-color: #18181b !important;
+  --ifm-background-color: #121316 !important;
+  --ifm-background-surface-color: var(--bf-graphite);
 
   --plot-grid-fill: rgba(255, 255, 255, 0.035);
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-[data-theme='light'] .invertable {
-  @apply invert-0;
 }
 
 [data-theme='dark'] .invertable {
