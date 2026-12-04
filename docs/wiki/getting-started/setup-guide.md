@@ -31,11 +31,11 @@ Once you know which features and pins you need, solder only what is required to 
 
 ## Software Setup
 
-You need the [Betaflight App](https://github.com/betaflight/betaflight-app/releases/latest) installed on your PC. This is the application used to connect to, configure, and update your flight controller.
+You need the [Betaflight App](https://app.betaflight.com), which runs in a Chromium-based browser on your PC. It is used to connect to, configure, and update your flight controller. You can optionally install it from the browser as a PWA so it works offline like a regular desktop app. See the [App page](/docs/wiki/app) for browser requirements and the Android version.
 
 ## Connecting to Your Flight Controller
 
-Once the configurator is installed and open, you will see the welcome screen:
+Once the app is open, you will see the welcome screen:
 ![Betaflight App](/img/betaflight_configurator_welcome.png)
 
 Connect your flight controller to your computer via USB. If successful, a new COM port will appear in the top-right dropdown:
