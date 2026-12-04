@@ -12,7 +12,6 @@ function familyNote(mcus: string[]) {
 
 export default function Hardware() {
   const { hardware } = siteData;
-  const max = Math.max(...hardware.mcuFamilies.map((f) => f.count));
   const tiers = [
     { name: 'Betaflight Supported', count: hardware.support.betaflightSupported, text: 'Design reviewed by the team, schematics included. Firmware regressions are fixed before release.' },
     { name: 'Manufacturer Supported', count: hardware.support.manufacturerSupported, text: 'Config reviewed and accepted into Cloud Build. The manufacturer supports the board.' },
@@ -30,25 +29,17 @@ export default function Hardware() {
       cut
     >
       <div className={styles.layout}>
-        <figure className={styles.families}>
-          <figcaption className={styles.caption}>Targets in Cloud Build by processor family</figcaption>
-          <dl className={styles.bars}>
+        <div className={styles.families}>
+          <h3 className={styles.caption}>Supported processor families</h3>
+          <ul className={styles.familyList}>
             {hardware.mcuFamilies.map((family) => (
-              <div key={family.family} className={styles.bar}>
-                <dt>
-                  <span className={styles.family}>{family.family}</span>
-                  <span className={styles.familyNote}>{familyNote(family.mcus)}</span>
-                </dt>
-                <dd>
-                  <span className={styles.track} aria-hidden="true">
-                    <span className={styles.fill} style={{ width: `${Math.max(1.5, (family.count / max) * 100)}%` }} />
-                  </span>
-                  <span className={styles.count}>{whole.format(family.count)}</span>
-                </dd>
-              </div>
+              <li key={family.family}>
+                <span className={styles.family}>{family.family}</span>
+                <span className={styles.familyNote}>{familyNote(family.mcus)}</span>
+              </li>
             ))}
-          </dl>
-        </figure>
+          </ul>
+        </div>
         <div className={styles.policy}>
           <p className={styles.motto}>We fix Betaflight. Manufacturers support their hardware. Pilots own their builds.</p>
           <ul className={styles.tiers}>
