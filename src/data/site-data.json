@@ -59,7 +59,7 @@
         "mcus": ["UM3241F"]
       }
     ],
-    "retrievedAt": "2026-12-04T21:40:32.185Z"
+    "retrievedAt": "2026-12-04T22:34:41.103Z"
   },
   "cloudBuild": {
     "releases": [
@@ -77,11 +77,6 @@
         "release": "2026.6.1",
         "type": "Stable",
         "created": "2026-08-02T21:46:27Z"
-      },
-      {
-        "release": "2026.12.1",
-        "type": "ReleaseCandidate",
-        "created": "2026-12-02T19:16:08Z"
       },
       {
         "release": "2025.12.5",
@@ -154,7 +149,7 @@
         "created": "2026-02-01T01:00:00Z"
       }
     ],
-    "retrievedAt": "2026-12-04T21:40:32.217Z"
+    "retrievedAt": "2026-12-04T22:34:41.066Z"
   },
   "app": {
     "stars": 3364,
@@ -163,10 +158,9 @@
       "version": "2026.12.1",
       "name": "2026.12.1",
       "publishedAt": "2026-12-02T19:16:03Z",
-      "url": "https://github.com/betaflight/betaflight-app/releases/tag/2026.12.1",
-      "prerelease": false
+      "url": "https://github.com/betaflight/betaflight-app/releases/tag/2026.12.1"
     },
-    "retrievedAt": "2026-12-04T21:40:32.568Z"
+    "retrievedAt": "2026-12-04T22:34:41.741Z"
   },
   "firmware": {
     "stars": 11859,
@@ -178,10 +172,8 @@
       "version": "2026.12.1",
       "name": "2026.12.1",
       "publishedAt": "2026-12-02T19:16:07Z",
-      "url": "https://github.com/betaflight/betaflight/releases/tag/2026.12.1",
-      "prerelease": false
+      "url": "https://github.com/betaflight/betaflight/releases/tag/2026.12.1"
     },
-    "latestPrerelease": null,
-    "retrievedAt": "2026-12-04T21:40:32.878Z"
+    "retrievedAt": "2026-12-04T22:34:42.088Z"
   }
 }

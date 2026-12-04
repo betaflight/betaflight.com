@@ -52,7 +52,7 @@ function release(r) {
   if (!r || !isString(r.tag_name)) {
     return null;
   }
-  return { version: r.tag_name, name: isString(r.name) ? r.name : r.tag_name, publishedAt: r.published_at, url: r.html_url, prerelease: Boolean(r.prerelease) };
+  return { version: r.tag_name, name: isString(r.name) ? r.name : r.tag_name, publishedAt: r.published_at, url: r.html_url };
 }
 
 function mcuFamily(mcu) {
@@ -78,13 +78,11 @@ function mcuFamily(mcu) {
 const blocks = {
   async firmware() {
     const repo = await json(`${GITHUB}/repos/${FIRMWARE_REPO}`, githubHeaders);
-    const [contributors, releases, latest, recent] = await Promise.all([
+    const [contributors, releases, latest] = await Promise.all([
       countViaPagination(`/repos/${FIRMWARE_REPO}/contributors?anon=false`),
       countViaPagination(`/repos/${FIRMWARE_REPO}/releases`),
       json(`${GITHUB}/repos/${FIRMWARE_REPO}/releases/latest`, githubHeaders),
-      json(`${GITHUB}/repos/${FIRMWARE_REPO}/releases?per_page=20`, githubHeaders),
     ]);
-    const latestPrerelease = recent.find((r) => r.prerelease && !r.draft && new Date(r.published_at) > new Date(latest.published_at));
     const out = {
       stars: repo.stargazers_count,
       forks: repo.forks_count,
@@ -92,7 +90,6 @@ const blocks = {
       releases,
       createdAt: repo.created_at,
       latestStable: release(latest),
-      latestPrerelease: release(latestPrerelease) ?? null,
     };
     if (![out.stars, out.forks, out.contributors, out.releases].every(isNumber) || !out.latestStable) {
       throw new Error('unexpected firmware repository data');
@@ -141,9 +138,7 @@ const blocks = {
       throw new Error('unexpected releases data');
     }
     return {
-      releases: releases
-        .filter((r) => isString(r?.release) && ['Stable', 'ReleaseCandidate', 'Unstable'].includes(r?.type) && !r.withdrawn)
-        .map((r) => ({ release: r.release, type: r.type, created: r.created })),
+      releases: releases.filter((r) => isString(r?.release) && ['Stable', 'Unstable'].includes(r?.type) && !r.withdrawn).map((r) => ({ release: r.release, type: r.type, created: r.created })),
     };
   },
 };

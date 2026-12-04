@@ -14,7 +14,6 @@ export default function Release() {
   const stable = firmware.latestStable;
   const release = releaseFor(stable.version);
   const development = cloudBuild.releases.find((r) => r.type === 'Unstable');
-  const candidate = firmware.latestPrerelease as { version: string } | null;
 
   return (
     <Section id="release" title="Latest release." lede={release?.summary}>
@@ -38,10 +37,6 @@ export default function Release() {
               <dt>Betaflight App</dt>
               <dd>{app.latestStable.version}</dd>
             </div>
-            <div>
-              <dt>Release candidate</dt>
-              <dd>{candidate ? candidate.version : 'None open'}</dd>
-            </div>
             {development && (
               <div>
                 <dt>Development</dt>
@@ -50,8 +45,8 @@ export default function Release() {
             )}
           </dl>
           <p className={styles.channelNote}>
-            Release candidates and development builds are for testing. Flash them only if you are ready to report problems.{' '}
-            <Link to="/docs/wiki/app/firmware-flasher-tab#flashing-development-builds">How to flash test builds</Link>
+            Development builds are for testing. Flash one only if you are ready to report problems.{' '}
+            <Link to="/docs/wiki/app/firmware-flasher-tab#flashing-development-builds">How to flash a development build</Link>
           </p>
         </div>
         {release && (

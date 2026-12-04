@@ -21,9 +21,9 @@ const pathways: Pathway[] = [
   },
   {
     title: 'Test new firmware',
-    text: 'Release candidates and development builds need pilots who will fly them and report back.',
-    to: '/docs/wiki/app/firmware-flasher-tab#flashing-release-candidate-firmware-builds',
-    label: 'Flash a test build',
+    text: 'Development builds need pilots who will fly them and report back.',
+    to: '/docs/wiki/app/firmware-flasher-tab#flashing-development-builds',
+    label: 'Flash a development build',
   },
   { title: 'Become a sponsor', text: 'Manufacturers and businesses can sponsor development and join the partner program.', to: '/sponsors', label: 'Sponsors' },
 ];
