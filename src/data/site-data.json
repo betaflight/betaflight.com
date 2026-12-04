@@ -1,0 +1,187 @@
+{
+  "hardware": {
+    "targets": 650,
+    "support": {
+      "betaflightSupported": 39,
+      "manufacturerSupported": 604,
+      "legacy": 7
+    },
+    "manufacturers": 146,
+    "mcuFamilies": [
+      {
+        "family": "STM32F4",
+        "count": 265,
+        "mcus": ["STM32F405", "STM32F411", "STM32F446"]
+      },
+      {
+        "family": "STM32F7",
+        "count": 219,
+        "mcus": ["STM32F722", "STM32F745", "STM32F7X2"]
+      },
+      {
+        "family": "STM32H7",
+        "count": 91,
+        "mcus": ["STM32H725", "STM32H730", "STM32H735", "STM32H743", "STM32H750"]
+      },
+      {
+        "family": "AT32F4",
+        "count": 37,
+        "mcus": ["AT32F435G", "AT32F435M"]
+      },
+      {
+        "family": "STM32G4",
+        "count": 23,
+        "mcus": ["STM32G474", "STM32G47X"]
+      },
+      {
+        "family": "RP2350",
+        "count": 5,
+        "mcus": ["RP2350A", "RP2350B"]
+      },
+      {
+        "family": "STM32C5",
+        "count": 3,
+        "mcus": ["STM32C562", "STM32C591"]
+      },
+      {
+        "family": "STM32H5",
+        "count": 3,
+        "mcus": ["STM32H562", "STM32H563"]
+      },
+      {
+        "family": "STM32N6",
+        "count": 3,
+        "mcus": ["STM32N657"]
+      },
+      {
+        "family": "UM32",
+        "count": 1,
+        "mcus": ["UM3241F"]
+      }
+    ],
+    "retrievedAt": "2026-12-04T21:40:32.185Z"
+  },
+  "cloudBuild": {
+    "releases": [
+      {
+        "release": "2027.6.0",
+        "type": "Unstable",
+        "created": "2026-12-02T19:16:20Z"
+      },
+      {
+        "release": "2026.6.2",
+        "type": "Stable",
+        "created": "2026-09-16T21:42:26Z"
+      },
+      {
+        "release": "2026.6.1",
+        "type": "Stable",
+        "created": "2026-08-02T21:46:27Z"
+      },
+      {
+        "release": "2026.12.1",
+        "type": "ReleaseCandidate",
+        "created": "2026-12-02T19:16:08Z"
+      },
+      {
+        "release": "2025.12.5",
+        "type": "Stable",
+        "created": "2026-06-28T20:43:31Z"
+      },
+      {
+        "release": "2025.12.4",
+        "type": "Stable",
+        "created": "2026-05-31T01:00:00Z"
+      },
+      {
+        "release": "2025.12.2",
+        "type": "Stable",
+        "created": "2026-02-01T01:00:00Z"
+      },
+      {
+        "release": "2025.12.1",
+        "type": "Stable",
+        "created": "2025-12-25T21:20:43Z"
+      },
+      {
+        "release": "4.5.5",
+        "type": "Stable",
+        "created": "2026-06-28T22:48:13Z"
+      },
+      {
+        "release": "4.5.3",
+        "type": "Stable",
+        "created": "2025-11-23T10:40:38Z"
+      },
+      {
+        "release": "4.4.3",
+        "type": "Stable",
+        "created": "2023-11-14T00:00:00"
+      },
+      {
+        "release": "4.4.2",
+        "type": "Stable",
+        "created": "2023-06-01T00:00:00"
+      },
+      {
+        "release": "4.4.0",
+        "type": "Stable",
+        "created": "2023-01-29T00:00:00"
+      },
+      {
+        "release": "4.3.2",
+        "type": "Stable",
+        "created": "2022-11-29T08:00:00"
+      },
+      {
+        "release": "4.3.1",
+        "type": "Stable",
+        "created": "2022-07-13T03:13:00"
+      },
+      {
+        "release": "4.3.0",
+        "type": "Stable",
+        "created": "2022-06-14T12:28:00"
+      },
+      {
+        "release": "4.2.11",
+        "type": "Stable",
+        "created": "2021-11-09T08:48:00"
+      },
+      {
+        "release": "2025.12.0-KAACK",
+        "type": "Unstable",
+        "created": "2026-02-01T01:00:00Z"
+      }
+    ],
+    "retrievedAt": "2026-12-04T21:40:32.217Z"
+  },
+  "app": {
+    "stars": 3364,
+    "contributors": 249,
+    "latestStable": {
+      "version": "2026.12.1",
+      "name": "2026.12.1",
+      "publishedAt": "2026-12-02T19:16:03Z",
+      "url": "https://github.com/betaflight/betaflight-app/releases/tag/2026.12.1",
+      "prerelease": false
+    },
+    "retrievedAt": "2026-12-04T21:40:32.568Z"
+  },
+  "firmware": {
+    "stars": 11859,
+    "forks": 4209,
+    "contributors": 344,
+    "releases": 107,
+    "createdAt": "2015-06-08T10:37:44Z",
+    "latestStable": {
+      "version": "2026.12.1",
+      "name": "2026.12.1",
+      "publishedAt": "2026-12-02T19:16:07Z",
+      "url": "https://github.com/betaflight/betaflight/releases/tag/2026.12.1",
+      "prerelease": false
+    },
+    "latestPrerelease": null,
+    "retrievedAt": "2026-12-04T21:40:32.878Z"
+  }
+}

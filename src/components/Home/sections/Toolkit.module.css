@@ -1,0 +1,175 @@
+.diagram {
+  display: grid;
+  gap: 0;
+}
+
+.node {
+  position: relative;
+  background: var(--bf-graphite);
+  border: 1px solid var(--bf-line);
+  padding: var(--bf-space-5);
+}
+
+.app {
+  background: var(--bf-graphite-raised);
+  border-color: var(--bf-yellow);
+  padding: var(--bf-space-6);
+}
+
+.name {
+  font-family: var(--bf-font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--bf-off-white);
+}
+
+.app .name {
+  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+}
+
+.line {
+  font-family: var(--bf-font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  color: var(--bf-yellow);
+  margin: var(--bf-space-2) 0 var(--bf-space-4);
+}
+
+.text {
+  font-size: var(--bf-text-sm);
+  line-height: 1.6;
+  color: var(--bf-text-muted);
+  margin: 0 0 var(--bf-space-5);
+  max-width: 46ch;
+}
+
+.app .text {
+  font-size: var(--bf-text-md);
+}
+
+.appActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bf-space-5);
+}
+
+.edge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--bf-space-4);
+  min-height: 72px;
+  padding: var(--bf-space-3) 0 var(--bf-space-3) var(--bf-space-5);
+}
+
+.edgeLine {
+  position: absolute;
+  left: calc(var(--bf-space-5) + 1px);
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed var(--bf-line-strong);
+}
+
+.edgeLabel {
+  margin: 0 0 0 var(--bf-space-5);
+  font: 500 var(--bf-text-xs) / 1.5 var(--bf-font-mono);
+  color: var(--bf-titanium);
+  max-width: 32ch;
+}
+
+@media (min-width: 1100px) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1.35fr) 150px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+  }
+
+  .cloud {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .edgeCloud {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .app {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .edgeFirmware {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .firmware {
+    grid-column: 5;
+    grid-row: 1;
+  }
+
+  .edgeSupport {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .support {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .edgeCloud,
+  .edgeFirmware {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--bf-space-3);
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .edgeCloud .edgeLine,
+  .edgeFirmware .edgeLine {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 0;
+    border-left: 0;
+    border-top: 2px dashed var(--bf-line-strong);
+  }
+
+  .edgeCloud .edgeLabel,
+  .edgeFirmware .edgeLabel {
+    margin: 0;
+    padding: var(--bf-space-2) 0;
+    background: var(--bf-carbon);
+    position: relative;
+    text-align: center;
+    transform: translateY(-50%);
+    position: absolute;
+    top: 50%;
+    left: var(--bf-space-2);
+    right: var(--bf-space-2);
+  }
+
+  .edgeSupport {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .edgeSupport .edgeLine {
+    left: 50%;
+  }
+
+  .edgeSupport .edgeLabel {
+    margin-left: calc(50% + var(--bf-space-4));
+  }
+}

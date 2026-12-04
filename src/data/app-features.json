@@ -1,0 +1,86 @@
+[
+  {
+    "id": "connect",
+    "label": "Connect",
+    "title": "Connect to your flight controller",
+    "text": "Plug in over USB, or connect over Bluetooth or the network. The Setup tab shows the board, firmware version, live attitude and anything that stops it arming.",
+    "image": "/img/app/app-setup.webp",
+    "alt": "Betaflight App Setup tab",
+    "doc": {
+      "label": "Setup tab",
+      "to": "/docs/wiki/app/setup-tab"
+    }
+  },
+  {
+    "id": "install",
+    "label": "Install",
+    "title": "Install firmware built for your board",
+    "text": "The Firmware Flasher finds your board, builds firmware with Cloud Build using the radio, motor and feature options you choose, and flashes it.",
+    "image": "/img/app/app-firmware-flasher.webp",
+    "alt": "Betaflight App Firmware Flasher tab",
+    "doc": {
+      "label": "Firmware Flasher tab",
+      "to": "/docs/wiki/app/firmware-flasher-tab"
+    }
+  },
+  {
+    "id": "configure",
+    "label": "Configure",
+    "title": "Set up the aircraft, tab by tab",
+    "text": "Ports, receiver, modes, motors, failsafe, VTX and LED strips each have their own tab, with the settings in plain language.",
+    "image": "/img/app/app-receiver.webp",
+    "alt": "Betaflight App Receiver tab with live channel bars",
+    "doc": {
+      "label": "Receiver tab",
+      "to": "/docs/wiki/app/receiver-tab"
+    }
+  },
+  {
+    "id": "tune",
+    "label": "Tune",
+    "title": "Tune PIDs, rates and filters",
+    "text": "Simplified tuning sliders get you close quickly. Every individual value is there when you want it.",
+    "image": "/img/app/app-pid-tuning.webp",
+    "alt": "Betaflight App PID Tuning tab",
+    "doc": {
+      "label": "PID Tuning tab",
+      "to": "/docs/wiki/app/pid-tuning-tab"
+    }
+  },
+  {
+    "id": "osd",
+    "label": "Customise",
+    "title": "Lay out your on-screen display",
+    "text": "Drag OSD elements onto a live preview, set warnings and choose fonts for analog and HD systems.",
+    "image": "/img/app/app-osd.webp",
+    "alt": "Betaflight App OSD tab",
+    "doc": {
+      "label": "OSD tab",
+      "to": "/docs/wiki/app/osd-tab"
+    }
+  },
+  {
+    "id": "analyse",
+    "label": "Analyse",
+    "title": "Understand every flight",
+    "text": "Open a Blackbox log in the app’s Blackbox Viewer. Compare setpoint and gyro, look at motor output, find noise with the spectrum analyser and sync the log with your flight video.",
+    "image": "/img/app/app-blackbox-graphs.webp",
+    "alt": "Betaflight App Blackbox Viewer with a flight log loaded",
+    "doc": {
+      "label": "Blackbox logging and analysis",
+      "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage"
+    }
+  },
+  {
+    "id": "diagnose",
+    "label": "Diagnose",
+    "title": "Find the problem",
+    "text": "Check sensors and motors, use the CLI, and create a support ID that a manufacturer or the Betaflight team can open.",
+    "image": "/img/app/app-motors.webp",
+    "alt": "Betaflight App Motors tab",
+    "doc": {
+      "label": "Troubleshooting",
+      "to": "/docs/wiki/getting-started/troubleshooting"
+    }
+  }
+]

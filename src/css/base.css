@@ -1,0 +1,137 @@
+/* Site-wide primitives built on tokens.css */
+
+:focus-visible {
+  outline: 2px solid var(--bf-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--bf-yellow);
+  color: var(--bf-carbon);
+}
+
+.bf-skip-target {
+  scroll-margin-top: calc(var(--bf-nav-h) + 1rem);
+}
+
+.bf-home {
+  background: var(--bf-carbon);
+  overflow-x: clip;
+}
+
+/* Navbar */
+.navbar {
+  height: var(--bf-nav-h);
+  padding: 0;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(245, 245, 245, 0.08);
+  --ifm-navbar-background-color: rgba(10, 10, 12, 0.97);
+  background-color: var(--ifm-navbar-background-color);
+  color: var(--bf-off-white);
+}
+
+.navbar-sidebar {
+  --ifm-navbar-background-color: var(--bf-carbon);
+  background-color: var(--bf-carbon);
+}
+
+.navbar-sidebar .navbar__brand img {
+  height: 22px;
+}
+
+.navbar-sidebar .bf-mobile-launch {
+  margin-top: var(--bf-space-4);
+  background: var(--bf-yellow);
+  color: var(--bf-carbon) !important;
+  font: 700 1.05rem / 1 var(--bf-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.9rem 1rem;
+  border-radius: 0;
+}
+
+.navbar__toggle {
+  color: var(--bf-off-white);
+}
+
+/* Buttons */
+.bf-button {
+  --bf-button-bg: transparent;
+  --bf-button-fg: var(--bf-text);
+  --bf-button-border: var(--bf-line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  font: 700 1.0625rem / 1 var(--bf-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bf-button-fg);
+  text-align: center;
+  background: var(--bf-button-bg);
+  border: 1px solid var(--bf-button-border);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--bf-fast) var(--bf-ease), color var(--bf-fast) var(--bf-ease), border-color var(--bf-fast) var(--bf-ease);
+}
+
+.bf-button:hover {
+  text-decoration: none;
+  color: var(--bf-button-fg);
+  border-color: var(--bf-text);
+}
+
+.bf-button--primary {
+  --bf-button-bg: var(--bf-yellow);
+  --bf-button-fg: var(--bf-carbon);
+  --bf-button-border: var(--bf-yellow);
+}
+
+.bf-button--primary:hover {
+  --bf-button-bg: var(--bf-yellow-strong);
+  border-color: var(--bf-yellow-strong);
+}
+
+.bf-button--sm {
+  min-height: 38px;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+.bf-button:focus-visible {
+  clip-path: none;
+}
+
+/* Text link with a hairline that thickens on hover */
+.bf-link {
+  color: var(--bf-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bf-yellow);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness var(--bf-fast) var(--bf-ease);
+}
+
+.bf-link:hover {
+  color: var(--bf-text);
+  text-decoration-thickness: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

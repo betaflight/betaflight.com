@@ -1,0 +1,469 @@
+{
+  "appUrl": "https://app.betaflight.com",
+  "githubUrl": "https://github.com/betaflight",
+  "discordUrl": "https://discord.betaflight.com/invite",
+  "menus": [
+    {
+      "label": "Software",
+      "intro": "Firmware on the flight controller, and one app to configure, tune and analyse it.",
+      "groups": [
+        {
+          "title": "Products",
+          "links": [
+            {
+              "label": "Betaflight App",
+              "description": "Configure, tune and analyse in your browser or on desktop.",
+              "to": "/docs/wiki/app"
+            },
+            {
+              "label": "Blackbox analysis",
+              "description": "Flight logs, graphs and spectrum analysis, built into the app.",
+              "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage"
+            },
+            {
+              "label": "Betaflight Firmware",
+              "description": "Install firmware built for your board.",
+              "to": "/docs/wiki/getting-started/firmware-installation"
+            },
+            {
+              "label": "Cloud Build options",
+              "description": "Choose the features compiled into your firmware.",
+              "to": "/docs/wiki/guides/current/Build-Options"
+            }
+          ]
+        },
+        {
+          "title": "Releases",
+          "links": [
+            {
+              "label": "Release notes",
+              "to": "/docs/category/release-notes"
+            },
+            {
+              "label": "Downloads",
+              "to": "/download"
+            },
+            {
+              "label": "Firmware on GitHub",
+              "href": "https://github.com/betaflight/betaflight/releases"
+            },
+            {
+              "label": "App on GitHub",
+              "href": "https://github.com/betaflight/betaflight-app/releases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Explore",
+      "intro": "One firmware, tuned for every kind of flying.",
+      "groups": [
+        {
+          "title": "Flying",
+          "links": [
+            {
+              "label": "Racing",
+              "to": "/#racing"
+            },
+            {
+              "label": "Freestyle",
+              "to": "/#freestyle"
+            },
+            {
+              "label": "Cinematic FPV",
+              "to": "/#cinematic"
+            },
+            {
+              "label": "Long range",
+              "to": "/#long-range"
+            },
+            {
+              "label": "Micro and whoop",
+              "to": "/#micro"
+            }
+          ]
+        },
+        {
+          "title": "Flight features",
+          "links": [
+            {
+              "label": "Flight performance",
+              "description": "How the control loop and filters work.",
+              "to": "/#performance"
+            },
+            {
+              "label": "GPS Rescue",
+              "to": "/docs/wiki/guides/current/GPS-Rescue"
+            },
+            {
+              "label": "Flight Plan and Autopilot",
+              "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot"
+            },
+            {
+              "label": "Flight modes",
+              "to": "/docs/wiki/guides/current/Modes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hardware",
+      "intro": "Hundreds of flight controllers from manufacturers around the world.",
+      "groups": [
+        {
+          "title": "Boards",
+          "links": [
+            {
+              "label": "Supported hardware",
+              "description": "What Betaflight supports, and what it does not.",
+              "to": "/docs/wiki/getting-started/hardware-support"
+            },
+            {
+              "label": "Board documentation",
+              "to": "/docs/category/boards"
+            },
+            {
+              "label": "Firmware targets",
+              "description": "Board configurations on GitHub.",
+              "href": "https://github.com/betaflight/config"
+            }
+          ]
+        },
+        {
+          "title": "Manufacturers",
+          "links": [
+            {
+              "label": "Partner program",
+              "to": "/docs/development/manufacturer/partner-program"
+            },
+            {
+              "label": "Partners",
+              "to": "/docs/sponsors/partners"
+            },
+            {
+              "label": "Hardware policy",
+              "to": "/docs/development/manufacturer/hardware-policy"
+            },
+            {
+              "label": "Submit a target",
+              "to": "/docs/development/manufacturer/requirements-for-submission-of-targets"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Docs",
+      "intro": "The reference for setting up, tuning and developing Betaflight.",
+      "groups": [
+        {
+          "title": "Guides",
+          "links": [
+            {
+              "label": "Getting started",
+              "to": "/docs/wiki/getting-started"
+            },
+            {
+              "label": "Setup guide",
+              "to": "/docs/wiki/getting-started/setup-guide"
+            },
+            {
+              "label": "App tabs",
+              "to": "/docs/wiki/app"
+            },
+            {
+              "label": "Tuning",
+              "to": "/docs/wiki/guides/current/PID-Tuning-Guide"
+            },
+            {
+              "label": "Blackbox logging and analysis",
+              "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage"
+            }
+          ]
+        },
+        {
+          "title": "Reference",
+          "links": [
+            {
+              "label": "Troubleshooting",
+              "to": "/docs/wiki/getting-started/troubleshooting"
+            },
+            {
+              "label": "All guides",
+              "to": "/docs/wiki/guides"
+            },
+            {
+              "label": "CLI",
+              "to": "/docs/wiki/guides/current/Cli"
+            },
+            {
+              "label": "Developer documentation",
+              "to": "/docs/development"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Community",
+      "intro": "Built by pilots, for pilots.",
+      "groups": [
+        {
+          "title": "Join in",
+          "links": [
+            {
+              "label": "Discord",
+              "description": "Help, support and the community.",
+              "href": "https://discord.betaflight.com/invite"
+            },
+            {
+              "label": "GitHub",
+              "href": "https://github.com/betaflight"
+            },
+            {
+              "label": "Report an issue",
+              "href": "https://github.com/betaflight/betaflight/issues"
+            },
+            {
+              "label": "Contribute",
+              "to": "/docs/development"
+            }
+          ]
+        },
+        {
+          "title": "Follow",
+          "links": [
+            {
+              "label": "News",
+              "to": "/blog"
+            },
+            {
+              "label": "Build statistics",
+              "to": "/stats"
+            },
+            {
+              "label": "Get support",
+              "to": "/support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "intro": "An open-source project since 2015.",
+      "groups": [
+        {
+          "title": "Project",
+          "links": [
+            {
+              "label": "Our story",
+              "to": "/docs/wiki/getting-started#a-bit-about-betaflights-history"
+            },
+            {
+              "label": "The team",
+              "to": "/#team"
+            },
+            {
+              "label": "Sponsors",
+              "to": "/sponsors"
+            },
+            {
+              "label": "Support Betaflight",
+              "to": "/#support"
+            }
+          ]
+        },
+        {
+          "title": "Legal",
+          "links": [
+            {
+              "label": "Privacy",
+              "to": "/privacy"
+            },
+            {
+              "label": "Website licence",
+              "href": "https://github.com/betaflight/betaflight.com/blob/master/LICENSE.md"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "title": "Software",
+      "links": [
+        {
+          "label": "Launch Betaflight App",
+          "href": "https://app.betaflight.com"
+        },
+        {
+          "label": "App documentation",
+          "to": "/docs/wiki/app"
+        },
+        {
+          "label": "Firmware installation",
+          "to": "/docs/wiki/getting-started/firmware-installation"
+        },
+        {
+          "label": "Release notes",
+          "to": "/docs/category/release-notes"
+        },
+        {
+          "label": "Downloads",
+          "to": "/download"
+        },
+        {
+          "label": "Cloud Build options",
+          "to": "/docs/wiki/guides/current/Build-Options"
+        }
+      ]
+    },
+    {
+      "title": "Hardware",
+      "links": [
+        {
+          "label": "Supported hardware",
+          "to": "/docs/wiki/getting-started/hardware-support"
+        },
+        {
+          "label": "Board documentation",
+          "to": "/docs/category/boards"
+        },
+        {
+          "label": "Firmware targets",
+          "href": "https://github.com/betaflight/config"
+        },
+        {
+          "label": "Partner program",
+          "to": "/docs/development/manufacturer/partner-program"
+        },
+        {
+          "label": "Hardware policy",
+          "to": "/docs/development/manufacturer/hardware-policy"
+        }
+      ]
+    },
+    {
+      "title": "Documentation",
+      "links": [
+        {
+          "label": "Getting started",
+          "to": "/docs/wiki/getting-started"
+        },
+        {
+          "label": "Setup guide",
+          "to": "/docs/wiki/getting-started/setup-guide"
+        },
+        {
+          "label": "Tuning",
+          "to": "/docs/wiki/guides/current/PID-Tuning-Guide"
+        },
+        {
+          "label": "Blackbox",
+          "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage"
+        },
+        {
+          "label": "Troubleshooting",
+          "to": "/docs/wiki/getting-started/troubleshooting"
+        },
+        {
+          "label": "Developer documentation",
+          "to": "/docs/development"
+        }
+      ]
+    },
+    {
+      "title": "Community",
+      "links": [
+        {
+          "label": "Discord",
+          "href": "https://discord.betaflight.com/invite"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/betaflight"
+        },
+        {
+          "label": "IntoFPV forum",
+          "href": "https://intofpv.com/"
+        },
+        {
+          "label": "News",
+          "to": "/blog"
+        },
+        {
+          "label": "Build statistics",
+          "to": "/stats"
+        },
+        {
+          "label": "Get support",
+          "to": "/support"
+        }
+      ]
+    },
+    {
+      "title": "Learn from the community",
+      "links": [
+        {
+          "label": "Joshua Bardwell",
+          "href": "https://www.youtube.com/channel/UCX3eufnI7A2I7IkKHZn8KSQ"
+        },
+        {
+          "label": "Ivan Efimov",
+          "href": "https://www.youtube.com/channel/UCQtdpSBYlsWH6_m1Us_d8dg"
+        },
+        {
+          "label": "Oscar Liang",
+          "href": "https://oscarliang.com/"
+        },
+        {
+          "label": "VitroidFPV",
+          "href": "https://www.vitroidfpv.com/"
+        }
+      ]
+    },
+    {
+      "title": "Project",
+      "links": [
+        {
+          "label": "Sponsors",
+          "to": "/sponsors"
+        },
+        {
+          "label": "Partners",
+          "to": "/docs/sponsors/partners"
+        },
+        {
+          "label": "Contribute to this website",
+          "href": "https://github.com/betaflight/betaflight.com/blob/master/CONTRIBUTION.md"
+        },
+        {
+          "label": "Privacy",
+          "to": "/privacy"
+        },
+        {
+          "label": "Website licence",
+          "href": "https://github.com/betaflight/betaflight.com/blob/master/LICENSE.md"
+        }
+      ]
+    }
+  ],
+  "feeds": [
+    {
+      "label": "RSS",
+      "href": "/blog/rss.xml"
+    },
+    {
+      "label": "Atom",
+      "href": "/blog/atom.xml"
+    },
+    {
+      "label": "JSON",
+      "href": "/blog/feed.json"
+    }
+  ]
+}
