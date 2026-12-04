@@ -27,7 +27,7 @@ Contributions are welcome and encouraged. The best place to start is the [Discor
 Besides the Discord server, the next best place to look out for is the GitHub issue tracker:
 
 - [Firmware issues](https://github.com/betaflight/betaflight/issues)
-- [App issues](https://github.com/betaflight/betaflight-configurator/issues)
+- [App issues](https://github.com/betaflight/betaflight-app/issues)
 - [Blackbox Log Viewer issues](https://github.com/betaflight/blackbox-log-viewer/issues)
 - [Documentation issues](https://github.com/betaflight/betaflight.com/issues)
 

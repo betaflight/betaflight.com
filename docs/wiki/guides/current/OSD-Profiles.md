@@ -150,4 +150,4 @@ The following boards/FCs are known to have the font upload problem:
 
 ### Source
 
-[GitHub Issue #1301](https://github.com/betaflight/betaflight-configurator/issues/1301)
+[GitHub Issue #1301](https://github.com/betaflight/betaflight-app/issues/1301)

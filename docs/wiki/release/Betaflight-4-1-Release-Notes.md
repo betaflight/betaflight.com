@@ -12,7 +12,7 @@ As you've come to expect, we've packed this release with a whole lot of new flyi
 For an extended list of new features see below.
 
 
-To make sure you get the latest version of your target installed, head over to [the GitHub Betaflight Configurator Releases page](https://github.com/betaflight/betaflight-configurator/releases) and install at least version 10.6 **before updating your firmware**.  Later versions of Configurator should work, but may have minor issues.
+To make sure you get the latest version of your target installed, head over to [the GitHub Betaflight Configurator Releases page](https://github.com/betaflight/betaflight-app/releases) and install at least version 10.6 **before updating your firmware**.  Later versions of Configurator should work, but may have minor issues.
 
 To get the best out of the flight performance improvements, please read these [tuning tips](/docs/wiki/tuning/4-1-Tuning-Notes).
 
@@ -26,7 +26,7 @@ _Have fun_
 
 ## Important information when upgrading
 
-- Betaflight 4.1 brings a fundamental change to how targets are downloaded and installed. The latest release of [Betaflight configurator](https://github.com/betaflight/betaflight-configurator/releases), 10.6.0, contains the changes necessary to support this. For this reason **it is important that you update to the version 10.6.0 or newer of Betaflight Configurator (installation instructions [here](https://github.com/betaflight/betaflight-configurator#installation)) in order to get the latest version of your targets installed**;
+- Betaflight 4.1 brings a fundamental change to how targets are downloaded and installed. The latest release of [Betaflight configurator](https://github.com/betaflight/betaflight-app/releases), 10.6.0, contains the changes necessary to support this. For this reason **it is important that you update to the version 10.6.0 or newer of Betaflight Configurator (installation instructions [here](https://github.com/betaflight/betaflight-app#installation)) in order to get the latest version of your targets installed**;
 - if you are using the [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), there is an updated version 3.4.0 to go with Betaflight 4.1 (installation instructions [here](https://github.com/betaflight/blackbox-log-viewer#installation));
 - version 1.4.0 of the [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases) has been released. This includes changes to go with Betaflight 4.1 (installation instructions [here](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
 - bidirectional DShot, which is the basis for RPM based filtering, has been improved and is now available with BLHeli\_32 (from version 32.7 on) and on BLHeli\_S hardware (by using the JESC firmware). Use [these instructions](/docs/wiki/guides/current/DSHOT-RPM-Filtering) to get it set up ([#8554](https://github.com/betaflight/betaflight/pull/8554), [#8779](https://github.com/betaflight/betaflight/pull/8779));

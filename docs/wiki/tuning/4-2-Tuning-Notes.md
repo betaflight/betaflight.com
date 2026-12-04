@@ -26,7 +26,7 @@ sidebar_position: 11
 
 If you're new to 4.2, please read the 4.0 and 4.1 tuning notes.
 
-**Configurator version 10.7 or higher is mandatory. Get it from [Configurator Releases.](https://github.com/betaflight/betaflight-configurator/releases). Earlier versions are not going to work properly.**
+**Configurator version 10.7 or higher is mandatory. Get it from [Configurator Releases.](https://github.com/betaflight/betaflight-app/releases). Earlier versions are not going to work properly.**
 
 **NOTE 1**: DO NOT paste a diff or dump from any prior build into the 4.2 CLI. See if you can use the sliders to approximate your old PIDs and filter settings, to make it easier, in future, to use sliders for tuning.
 

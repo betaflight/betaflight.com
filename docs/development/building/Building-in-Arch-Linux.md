@@ -46,7 +46,7 @@ total 1516
 drwxr-xr-x 3 s-ol s-ol    4096 Jan 11 12:04 main/
 ```
 
-You can use the Betaflight-Configurator to flash the `obj/betaflight_4.4.2_MATEKF411.hex` file.
+You can use the Betaflight App to flash the `obj/betaflight_4.4.2_MATEKF411.hex` file.
 
 ## Serial and DFU Permissions
 

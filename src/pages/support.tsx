@@ -72,7 +72,7 @@ export default function Support() {
                   </li>
                   <li>
                     Report a bug or request a feature on GitHub for the{' '}
-                    <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight-configurator/issues">
+                    <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight-app/issues">
                       Betaflight App
                     </a>{' '}
                     or the{' '}

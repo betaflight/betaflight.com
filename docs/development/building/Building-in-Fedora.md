@@ -58,15 +58,15 @@ Install system dependencies, clone, and build:
 
 ```bash
 $ sudo dnf install libatomic rpm-build dpkg
-$ git clone https://github.com/betaflight/betaflight-configurator.git
-$ cd betaflight-configurator
+$ git clone https://github.com/betaflight/betaflight-app.git
+$ cd betaflight-app
 $ npm install
 $ npm run dev
 ```
 
 This starts the development server at `http://localhost:8080/`.
 
-Note: check the [.nvmrc](https://github.com/betaflight/betaflight-configurator/blob/master/.nvmrc) file for the currently required Node.js version.
+Note: check the [.nvmrc](https://github.com/betaflight/betaflight-app/blob/master/.nvmrc) file for the currently required Node.js version.
 
 ## Installing Chromium
 
@@ -245,7 +245,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", TAG+="uacce
 
 ## Using Devcontainers
 
-Both the [betaflight](https://github.com/betaflight/betaflight) and [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) repositories include `.devcontainer/` configurations that follow the open [Development Container Specification](https://containers.dev/). These provide a fully configured build environment out of the box.
+Both the [betaflight](https://github.com/betaflight/betaflight) and [betaflight-app](https://github.com/betaflight/betaflight-app) repositories include `.devcontainer/` configurations that follow the open [Development Container Specification](https://containers.dev/). These provide a fully configured build environment out of the box.
 
 Devcontainers work with any editor or tool that supports the spec:
 

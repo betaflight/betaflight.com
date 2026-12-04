@@ -30,7 +30,7 @@ In the next release, a loaded log stays loaded. Switch to PID Tuning to check a 
 
 ## The old Blackbox Explorer
 
-The standalone [blackbox-log-viewer](https://github.com/betaflight/blackbox-log-viewer) repository is now **feature frozen**. All new work happens in the Betaflight App, so please raise bugs and feature requests against [betaflight-configurator](https://github.com/betaflight/betaflight-configurator/issues) from here on.
+The standalone [blackbox-log-viewer](https://github.com/betaflight/blackbox-log-viewer) repository is now **feature frozen**. All new work happens in the Betaflight App, so please raise bugs and feature requests against [betaflight-app](https://github.com/betaflight/betaflight-app/issues) from here on.
 
 The repository will be **archived on 1 December 2026**. [blackbox.betaflight.com](https://blackbox.betaflight.com) will stay online after that as a frozen, unmaintained build of the last standalone release, so nothing you have bookmarked disappears. It simply will not receive fixes or new features.
 

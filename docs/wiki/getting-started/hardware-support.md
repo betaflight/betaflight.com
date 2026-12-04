@@ -39,7 +39,7 @@ If you are choosing a new flight controller and want the most thoroughly checked
 The GitHub issue trackers are for bugs in Betaflight, not for help with a board or a build. Before opening an issue, check that the problem happens on the current release and is not already reported.
 
 - Firmware: [github.com/betaflight/betaflight/issues](https://github.com/betaflight/betaflight/issues)
-- Betaflight App: [github.com/betaflight/betaflight-configurator/issues](https://github.com/betaflight/betaflight-configurator/issues)
+- Betaflight App: [github.com/betaflight/betaflight-app/issues](https://github.com/betaflight/betaflight-app/issues)
 
 Include:
 
