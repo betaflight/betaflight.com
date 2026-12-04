@@ -60,7 +60,7 @@ The telemetry works with this XSR hack on UART6 only (doesn't work on UART3)
 If you have issues downloading blackbox logs (probably affects only BF3.1 and later), this will fix the problem :
 https://www.rcgroups.com/forums/showpost.php?p=36811734&postcount=44503
 more details here :
-https://github.com/betaflight/betaflight-configurator/issues/411
+https://github.com/betaflight/betaflight-app/issues/411
 It's a temporary solution requiring you to manually install patched up version of BF configurator, next release of official BF configurator is going to fix that.
 
 ###LED signal wire

@@ -10,7 +10,7 @@ Welcome to a comprehensive guide to the Betaflight 4.3 update.
 
 **Please read these important introductory notes**:
 
-1.  After updating to Betaflight 4.3, you MUST use the [**latest 10.8 Betaflight Configurator.**](https://github.com/betaflight/betaflight-configurator/releases) Earlier 10.8 and 10.7 configurator versions **will not** work properly with 4.3.
+1.  After updating to Betaflight 4.3, you MUST use the [**latest 10.8 Betaflight Configurator.**](https://github.com/betaflight/betaflight-app/releases) Earlier 10.8 and 10.7 configurator versions **will not** work properly with 4.3.
 
 1.  F4 processors should run a 4k PID loop. F411 users should use DShot300, not DShot600, and are blocked from an 8k PID loop. Most F411's should be overclocked to 120Mhz, though some will only tolerate 108Mhz.
 

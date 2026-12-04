@@ -31,7 +31,7 @@ Once you know which features and pins you need, solder only what is required to 
 
 ## Software Setup
 
-You need the [Betaflight Configurator](https://github.com/betaflight/betaflight-configurator/releases/latest) installed on your PC. This is the application used to connect to, configure, and update your flight controller.
+You need the [Betaflight App](https://github.com/betaflight/betaflight-app/releases/latest) installed on your PC. This is the application used to connect to, configure, and update your flight controller.
 
 ## Connecting to Your Flight Controller
 

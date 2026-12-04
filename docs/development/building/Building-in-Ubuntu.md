@@ -35,7 +35,7 @@ make MATEKF405 [EXTRA_FLAGS="-DUSE_RANGEFINDER"] [DEBUG=DBG]
 - Using the optional DEBUG parameter you can specify the debugger.
 
 You'll see a set of files being compiled, and finally linked, yielding both an ELF and then a HEX.
-You can use the Betaflight-Configurator to flash the `obj/betaflight_MATEKF405.hex` file.
+You can use the Betaflight App to flash the `obj/betaflight_MATEKF405.hex` file.
 Make sure to remove `obj/` and `make clean`, before building again.
 
 ### Building the Betaflight App
@@ -47,8 +47,8 @@ sudo apt update && sudo apt upgrade
 sudo apt install libatomic1 npm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 source ~/.bashrc
-git clone https://github.com/betaflight/betaflight-configurator.git
-cd betaflight-configurator
+git clone https://github.com/betaflight/betaflight-app.git
+cd betaflight-app
 nvm install 24 --lts
 npm install
 npm run build
@@ -59,9 +59,9 @@ This will start a local server for the Betaflight App.
 
 - Use a Web-Serial compatible web browser to visit `http://localhost:8080/`.
 - Press `Ctrl+C` in the terminal to quit.
-- Check https://github.com/betaflight/betaflight-configurator?tab=readme-ov-file#betaflight-configurator for further details.
+- Check https://github.com/betaflight/betaflight-app#betaflight-app for further details.
 
-See [Betaflight App Development](https://github.com/betaflight/betaflight-configurator#development) for how to build the Betaflight App.
+See [Betaflight App Development](https://github.com/betaflight/betaflight-app#build-and-development) for how to build the Betaflight App.
 
 ### Building the Betaflight App for Android
 
@@ -78,10 +78,10 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools:$NDK_HOME"
 source ~/.bashrc
 ```
 
-You can now build and run the Android app from the [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) repository:
+You can now build and run the Android app from the [betaflight-app](https://github.com/betaflight/betaflight-app) repository:
 
 ```bash
-cd betaflight-configurator
+cd betaflight-app
 npm run android:dev
 ```
 
