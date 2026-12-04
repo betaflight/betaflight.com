@@ -11,7 +11,7 @@ These decisions keep the site simple to maintain:
 - **No second framework.** Astro or a separate marketing site would mean two builds, two deploys and two places for contributors to learn. Docusaurus gives us the docs and the blog in one build.
 - **Static data, refreshed at build time.** Statistics, hardware counts and release versions come from `src/data/site-data.json`. `npm run build` runs `scripts/fetch-site-data.mjs` first, which refreshes the file from GitHub and Cloud Build. If a request fails, the previous values stay, so an outage never breaks the build or shows a wrong number. Visitors' browsers do not call these APIs.
 - **Docs URLs do not change.** Docs URLs come from file paths. Do not move or rename doc files without adding a redirect to `static/_redirects` (Cloudflare Pages format).
-- **Search is a placeholder.** The search dialog (Ctrl+K or ⌘+K) only finds the pages in the navigation. Full-text search will come from a search API. When it is ready, replace the body of `searchSite()` in `src/components/search/searchSite.ts` and set `FULL_TEXT_SEARCH_AVAILABLE` to `true`.
+- **Search uses the Betaflight search API.** The search dialog (Ctrl+K or ⌘+K) queries `https://search.betaflight.com` (set `SEARCH_API_URL` to use another server). The index is built from the rendered site and uploaded on each deploy. If the API cannot be reached, the dialog falls back to the pages listed in the navigation and says so.
 - **Self-hosted fonts.** Fonts are served from `static/fonts` and preloaded, so text does not move when they arrive. After you upgrade a `@fontsource` package, run `npm run fonts` and commit the files.
 
 ## Design Tokens
