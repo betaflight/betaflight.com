@@ -46,7 +46,7 @@ This will _ALWAYS_ erase all previous configuration data from the flight control
 To flash a final release version of the firmware:
 
 - leave `Enable Expert Mode` OFF
-- leave `Show Release candidates` OFF
+- leave `Build Type` set to `Show releases`
 - Click 'auto-detect' and ensure the correct board name appears in the list
 - Choose the firmware version to flash
 
@@ -75,19 +75,6 @@ After flashing, always check that every setting is 'as it should be', before tes
 
 :::
 
-## Flashing Release Candidate firmware builds
-
-Release Candidates are special firmware builds that are provided to test 'nearly completed' firmware. They are only available late in the development of a new firmware version, when we think it is almost ready. For example, `4.5.0-RC2` is the second RC version of Betaflight 4.5; it was released for testing on 08-Jan-2024. Usually these builds are stable. Developers really appreciate public testing of PR builds.
-
-To see Release Candidates:
-
-- Enable Expert Mode
-- Enable 'Show release candidates'
-- Choose `Release and Release Candidate` from the new dropdown
-- Auto-detect to select the correct flight controller
-- Choose the Release Candidate version that you'd like to flash
-- Proceed as for basic flashing, above.
-
 ## Flashing Development builds
 
 Development builds contain the most recent changes made to the firmware.
@@ -97,10 +84,9 @@ This option lets you test out a new feature, or try out a significant change to 
 To see Development versions:
 
 - Enable Expert Mode
-- Enable 'Show release candidates'
-- Choose `Development` from the new dropdown
+- Set `Build Type` to `Show development releases`
 - Auto-detect to select the correct flight controller
-- Choose the Development version that you'd like to flash (RC's are there too)
+- Choose the Development version that you'd like to flash
 - Proceed as for basic flashing, above.
 
 ## Other 'Expert Mode' options
