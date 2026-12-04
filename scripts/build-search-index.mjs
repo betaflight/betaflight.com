@@ -57,6 +57,9 @@ function sectionsOf($, container) {
       current = { heading: heading($(node).text()), anchor: node.attribs.id, parts: [] };
       return;
     }
+    if (BLOCKS.has(node.name)) {
+      current.parts.push(' ');
+    }
     for (const child of node.children) {
       walk(child);
     }
