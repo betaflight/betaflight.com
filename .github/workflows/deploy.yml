@@ -40,3 +40,15 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy build --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }} --branch=${{ github.ref_name }} --commit-dirty=true
+
+      - name: Upload search index
+        env:
+          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+        run: |
+          node scripts/build-search-index.mjs build search-index.json
+          gzip -9 search-index.json
+          curl -fsS --retry 3 -X PUT https://search.betaflight.com/index \
+            -H "Authorization: Bearer $SEARCH_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Content-Encoding: gzip" \
+            --data-binary @search-index.json.gz
