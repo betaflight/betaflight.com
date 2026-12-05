@@ -2244,6 +2244,20 @@ _returns active OSD warning message text_
 
 <!-- MSP_DETAIL_END -->
 
+## HX711 Load Cell
+
+`MSP2_SENSOR_HX711` (`0x3013`) reads the most recent raw load-cell sample on firmware built with `ENABLE_HX711=1`. Send an empty MSP v2 request. The 17-byte response uses little-endian fields.
+
+| Byte offset | Type | Field | Meaning |
+| ---: | --- | --- | --- |
+| 0 | uint8 | Flags | Bit 0 indicates that the GPIO resources initialized successfully. |
+| 1 | int32 | Raw | Sign-extended 24-bit ADC count. |
+| 5 | uint32 | Sequence | Increments for each accepted sample. |
+| 9 | uint32 | Age | Milliseconds since acquisition. `UINT32_MAX` indicates that no sample has arrived. |
+| 13 | uint32 | Timestamp | Flight controller acquisition time in microseconds. The counter wraps. |
+
+Check sample age before use. The two signed 24-bit endpoints, −8388608 and 8388607, indicate saturation. See [HX711 Load Cell Setup](../wiki/guides/current/HX711-Load-Cell.md) for wiring and resource assignment.
+
 ## Implementation Notes
 
 - For each `MSP_<NAME>` (read) there is usually a corresponding `MSP_SET_<NAME>` (write)
