@@ -46,17 +46,14 @@ export default function Toolkit() {
           <p className={styles.line}>Configure. Tune. Analyse.</p>
           <p className={styles.text}>
             The central application for Betaflight: firmware installation, configuration, tuning, diagnostics and Blackbox flight analysis, all in one place. Use it in the browser, or install it on
-            Windows, macOS, Linux or Android. Betaflight for iOS is a companion app for iPhone and iPad.
+            Windows, macOS or Linux. Betaflight for iOS and Android are companion apps for phones and tablets.
           </p>
           <div className={styles.appActions}>
             <a className="bf-button bf-button--primary bf-button--sm" href={navigation.appUrl} target="_blank" rel="noopener noreferrer">
               Launch Betaflight App<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <Link className="bf-link" to="/download">
-              Downloads
-            </Link>
           </div>
-          <StoreLinks className={styles.stores} />
+          <StoreLinks className={styles.stores} desktop={{ to: '/download' }} />
         </article>
 
         <Edge className={styles.edgeFirmware} label="Flash, configure and tune over USB, Bluetooth or the network. Blackbox logs come back for analysis." />
