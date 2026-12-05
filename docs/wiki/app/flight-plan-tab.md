@@ -6,9 +6,9 @@ sidebar_position: 12.5
 
 Use the Flight Plan tab to make a list of GPS waypoints for the autopilot. You can save the list to the flight controller and load it from the flight controller.
 
-:::danger Simulation only
+:::warning New feature
 
-The autopilot is experimental. We test it only in simulation (SITL). Do not fly it on a real aircraft.
+The autopilot is new. Before you fly a mission on a real aircraft, fly it in simulation (SITL). For the first flights, fly in an open area and be ready to set the AUTOPILOT switch to off to get control.
 
 :::
 

@@ -5,6 +5,7 @@ import YouTube from 'react-youtube';
 import HomepageFeature from '../components/HomepageFeature';
 import BetaflightLayout from '../components/Layout';
 import AboutCard from '../components/AboutCard';
+import StoreLinks from '@site/src/components/bf/StoreLinks';
 
 type IconElementFeatureProps = {
   Icon: React.ElementType<{ className?: string }>;
@@ -66,7 +67,7 @@ export default function Media() {
                 <div className="flex flex-col">
                   <div className="flex flex-row space-x-1 mt-0">
                     <span>
-                      Betaflight App is a Windows/macOS/Linux/Android application for building, flashing and configuring Betaflight. Download the{' '}
+                      Betaflight App is a Windows/macOS/Linux application for building, flashing and configuring Betaflight. Download the{' '}
                       <a href="https://downloads.betaflight.com" target="_top" className="fancy-link no-underline">
                         latest release
                       </a>{' '}
@@ -74,9 +75,10 @@ export default function Media() {
                       <a href="https://app.betaflight.com" target="_top" className="fancy-link no-underline">
                         latest version
                       </a>{' '}
-                      directly in your browser.
+                      directly in your browser. Betaflight for iOS and Android are companion apps for phones and tablets.
                     </span>
                   </div>
+                  <StoreLinks className="mt-3" desktop={{ href: 'https://downloads.betaflight.com' }} />
                 </div>
               </IconElementFeature>
 
@@ -110,20 +112,19 @@ export default function Media() {
                 </div>
               </IconElementFeature>
 
-              <IconElementFeature title="BlackBox Log Viewer" Icon={PresentationChartLineIcon}>
+              <IconElementFeature title="Blackbox Analysis" Icon={PresentationChartLineIcon}>
                 <div className="flex flex-col">
                   <div className="flex flex-row space-x-1 mt-0">
                     <span>
-                      Review flight data logs, map the flight and check debug values with{' '}
-                      <a href="https://github.com/betaflight/blackbox-log-viewer/releases" className="fancy-link no-underline">
-                        {' '}
-                        Betaflight Blackbox Log Viewer
-                      </a>{' '}
-                      or run the{' '}
-                      <a href="https://blackbox.betaflight.com" target="_top" className="fancy-link no-underline">
-                        latest version
-                      </a>{' '}
-                      directly in your browser.
+                      Review flight data logs, map the flight and check debug values in the Blackbox Viewer tab of the{' '}
+                      <a href="https://app.betaflight.com" target="_top" className="fancy-link no-underline">
+                        Betaflight App
+                      </a>
+                      . See{' '}
+                      <a href="/docs/wiki/guides/current/Black-Box-logging-and-usage" className="fancy-link no-underline">
+                        Blackbox logging and analysis
+                      </a>
+                      .
                     </span>
                   </div>
                 </div>
@@ -144,9 +145,6 @@ export default function Media() {
                   </a>
                   <a href="https://github.com/betaflight/betaflight-tx-lua-scripts-nightlies/releases" className="fancy-link no-underline">
                     Betaflight TX Lua Scripts Nightly builds
-                  </a>
-                  <a href="https://github.com/betaflight/blackbox-log-viewer-nightlies/releases" className="fancy-link no-underline">
-                    Blackbox Viewer Nightly builds
                   </a>
                 </div>
               </IconElementFeature>

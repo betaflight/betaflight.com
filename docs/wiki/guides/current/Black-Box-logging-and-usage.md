@@ -6,9 +6,7 @@
 
 This feature transmits your flight data information on every control loop iteration over a serial port to an external logging device like an OpenLog to be recorded, to an onboard dataflash chip which is present on some flight controllers, or to an onboard SD card socket.
 
-After your flight, you can view the resulting logs using the interactive log viewer:
-
-https://github.com/betaflight/blackbox-log-viewer
+After your flight, you can view the resulting logs in the Blackbox Viewer tab of the [Betaflight App](https://app.betaflight.com). The standalone Blackbox Explorer is retired, and its viewer is now part of the app.
 
 You can also use the `blackbox_decode` tool to turn the logs into CSV files for analysis, or render your flight log as a video using the `blackbox_render` tool. Those tools can be found in this repository:
 
@@ -223,9 +221,9 @@ A log header will always be recorded at arming time, even if logging is paused. 
 
 After your flights, you'll have a series of flight log files with a .TXT extension.
 
-You can view these .TXT flight log files interactively using your web browser with the Betaflight Blackbox Explorer:
+You can view these .TXT flight log files interactively in the Blackbox Viewer tab of the Betaflight App:
 
-https://github.com/betaflight/blackbox-log-viewer
+https://app.betaflight.com
 
 This allows you to scroll around a graphed version of your log and examine your log in detail. You can also export a video of your log to share it with others!
 
