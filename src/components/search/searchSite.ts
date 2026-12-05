@@ -69,7 +69,7 @@ export async function searchSite(apiUrl: string, query: string, signal?: AbortSi
     }
     const hits: unknown = await response.json();
     if (!Array.isArray(hits)) {
-      throw new Error('unexpected response');
+      throw new TypeError('unexpected response');
     }
     return {
       results: hits.filter(isHit).map((hit) => ({

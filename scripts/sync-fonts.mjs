@@ -25,7 +25,5 @@ const files = [
 ];
 
 await mkdir(out, { recursive: true });
-for (const [source, name] of files) {
-  await copyFile(`${root}node_modules/${source}`, `${out}${name ?? source.split('/').pop()}`);
-}
+await Promise.all(files.map(([source, name]) => copyFile(`${root}node_modules/${source}`, `${out}${name ?? source.split('/').pop()}`)));
 console.log(`[fonts] copied ${files.length} files to static/fonts`);

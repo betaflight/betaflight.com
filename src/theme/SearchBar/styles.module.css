@@ -36,9 +36,6 @@
 
 .kbd {
   display: none;
-}
-
-.kbd {
   font: 500 var(--bf-text-xs) / 1 var(--bf-font-mono);
   padding: 3px 6px;
   border: 1px solid rgba(245, 245, 245, 0.18);

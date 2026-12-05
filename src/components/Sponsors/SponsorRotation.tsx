@@ -57,9 +57,16 @@ export default function SponsorRotation({ mode, className }: { mode: 'light' | '
     return () => controller.abort();
   }, [visible, mode, tick]);
 
+  let content: React.ReactNode = null;
+  if (html) {
+    content = <div dangerouslySetInnerHTML={{ __html: html }} />;
+  } else if (!failed) {
+    content = <div style={{ minHeight: 99 }} />;
+  }
+
   return (
     <div ref={ref} className={className} aria-live="off">
-      {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : failed ? null : <div style={{ minHeight: 99 }} />}
+      {content}
     </div>
   );
 }
