@@ -115,11 +115,8 @@ export default function AppShowcase() {
         </div>
       </div>
       <div className={styles.platforms}>
-        <p>
-          Runs in the browser at app.betaflight.com, and as an app for Windows, macOS, Linux and Android. Betaflight for iOS is a companion app for iPhone and iPad.{' '}
-          <Link to="/download">All downloads</Link>
-        </p>
-        <StoreLinks />
+        <p>Runs in the browser at app.betaflight.com, and as an app for Windows, macOS and Linux. Betaflight for iOS and Android are companion apps for phones and tablets.</p>
+        <StoreLinks desktop={{ to: '/download' }} />
       </div>
     </Section>
   );
