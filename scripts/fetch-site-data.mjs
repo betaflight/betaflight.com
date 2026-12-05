@@ -128,14 +128,14 @@ const blocks = {
       manufacturers: new Set(valid.map((t) => t.manufacturer)).size,
       mcuFamilies: Object.entries(families)
         .sort((a, b) => b[1].count - a[1].count)
-        .map(([family, { count, mcus }]) => ({ family, count, mcus: [...mcus].sort() })),
+        .map(([family, { count, mcus }]) => ({ family, count, mcus: [...mcus].sort((a, b) => a.localeCompare(b)) })),
     };
   },
 
   async cloudBuild() {
     const releases = await json(`${BUILD}/releases`);
     if (!Array.isArray(releases)) {
-      throw new Error('unexpected releases data');
+      throw new TypeError('unexpected releases data');
     }
     return {
       releases: releases.filter((r) => isString(r?.release) && ['Stable', 'Unstable'].includes(r?.type) && !r.withdrawn).map((r) => ({ release: r.release, type: r.type, created: r.created })),
@@ -175,6 +175,8 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+try {
+  await main();
+} catch (error) {
   console.warn('[site-data]', error.message);
-});
+}

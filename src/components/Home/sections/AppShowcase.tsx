@@ -38,7 +38,7 @@ export default function AppShowcase() {
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-    let next = active;
+    let next: number;
     if (event.key in keys) {
       next = (active + keys[event.key] + list.length) % list.length;
     } else if (event.key === 'Home') {
