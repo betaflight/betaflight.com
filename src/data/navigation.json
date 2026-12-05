@@ -81,20 +81,20 @@
               "to": "/#freestyle"
             },
             {
-              "label": "Cinematic FPV",
-              "to": "/#cinematic"
+              "label": "Micro and whoop",
+              "to": "/#micro"
             },
             {
               "label": "Long range",
               "to": "/#long-range"
             },
             {
-              "label": "Agriculture",
-              "to": "/#agriculture"
+              "label": "Cinematic FPV",
+              "to": "/#cinematic"
             },
             {
-              "label": "Micro and whoop",
-              "to": "/#micro"
+              "label": "Agriculture",
+              "to": "/#agriculture"
             }
           ]
         },
