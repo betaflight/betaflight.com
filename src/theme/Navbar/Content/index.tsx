@@ -142,14 +142,14 @@ function MegaMenus() {
 
 export default function NavbarContent(): ReactNode {
   const mobileSidebar = useNavbarMobileSidebar();
-  const logo = useBaseUrl('/img/betaflight/logo_dark.svg');
+  const logo = useBaseUrl('/img/betaflight/wordmark_dark.svg');
 
   return (
     <div className={clsx('navbar__inner', styles.inner)}>
       <div className={styles.left}>
         {!mobileSidebar.disabled && <NavbarMobileSidebarToggle />}
         <Link to="/" className={styles.brand} aria-label="Betaflight home">
-          <img src={logo} alt="" width={140} height={26} />
+          <img src={logo} alt="" width={162} height={18} />
         </Link>
         <MegaMenus />
       </div>

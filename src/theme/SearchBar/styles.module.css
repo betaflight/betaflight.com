@@ -45,7 +45,7 @@
   box-shadow: none;
 }
 
-@media (min-width: 997px) {
+@media (min-width: 1400px) {
   .trigger {
     width: 220px;
     padding: 0 var(--bf-space-2) 0 var(--bf-space-3);

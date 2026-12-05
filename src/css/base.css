@@ -35,8 +35,12 @@
   background-color: var(--bf-carbon);
 }
 
+.navbar-sidebar__brand {
+  padding-left: var(--bf-space-5);
+}
+
 .navbar-sidebar .navbar__brand img {
-  height: 22px;
+  height: 16px;
 }
 
 .navbar-sidebar .bf-mobile-launch {
