@@ -49,11 +49,26 @@
     "capabilities": [
       { "text": "GPS Rescue flies the aircraft back if the radio link fails, or when you flip a switch.", "to": "/docs/wiki/guides/current/GPS-Rescue" },
       { "text": "Altitude Hold and Position Hold.", "to": "/docs/wiki/guides/current/Position-Hold-2025-12" },
-      { "text": "Waypoint flight plans and autopilot, an experimental Cloud Build option.", "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot" }
+      { "text": "Waypoint flight plans and autopilot, a Cloud Build option.", "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot" }
     ],
     "link": { "label": "GPS guide", "to": "/docs/wiki/guides/current/Gps" },
     "glyph": "longRange",
     "image": null
+  },
+  {
+    "id": "agriculture",
+    "title": "Agriculture",
+    "tagline": "Automate the whole field.",
+    "intro": "Automated flight and switched outputs for aircraft that spray, spread and survey paddocks, crops and orchards.",
+    "capabilities": [
+      { "text": "Position Hold and Altitude Hold keep the aircraft at a fixed spot and height at the flick of a switch.", "to": "/docs/wiki/guides/current/Position-Hold-2025-12" },
+      { "text": "Plan a route across the field in the app's Flight Plan tab, and the autopilot flies it.", "to": "/docs/wiki/app/flight-plan-tab" },
+      { "text": "PINIO gives you up to four switched outputs to turn spray heads, spreaders and other equipment on and off from a mode.", "to": "/docs/wiki/guides/current/Pinio-and-PinioBox" }
+    ],
+    "link": { "label": "Flight Plan and Autopilot", "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot" },
+    "glyph": "agriculture",
+    "image": null,
+    "isNew": true
   },
   {
     "id": "micro",

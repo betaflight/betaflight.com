@@ -33,6 +33,28 @@
   background: linear-gradient(rgba(245, 245, 245, 0.04) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgba(245, 245, 245, 0.04) 1px, transparent 1px) 0 0 / 20px 20px;
   border-bottom: 1px solid var(--bf-line);
   overflow: hidden;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: var(--bf-space-3);
+  right: var(--bf-space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.6em;
+  font: 700 0.95rem / 1 var(--bf-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bf-carbon);
+  background: var(--bf-yellow);
+}
+
+.badge svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
 }
 
 .media img {
@@ -138,7 +160,7 @@
 @media (min-width: 1240px) {
   .rail {
     grid-auto-flow: row;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: visible;
     margin: 0;
     padding: 0;

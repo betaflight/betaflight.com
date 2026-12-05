@@ -79,6 +79,10 @@
               "to": "/#long-range"
             },
             {
+              "label": "Agriculture",
+              "to": "/#agriculture"
+            },
+            {
               "label": "Micro and whoop",
               "to": "/#micro"
             }
