@@ -70,7 +70,7 @@
     "@typescript-eslint/parser": "^8.66.0",
     "chalk": "^5.2.0",
     "dotenv": "^16.0.3",
-    "eslint": "^8.57.1",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
