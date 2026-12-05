@@ -35,7 +35,7 @@
 }
 
 .brand img {
-  height: 26px;
+  height: 18px;
   width: auto;
   display: block;
 }
@@ -217,14 +217,24 @@
   .menus {
     display: block;
   }
+}
 
-  .iconLink,
-  .themeToggle {
-    display: flex;
+@media (min-width: 997px) and (max-width: 1239px) {
+  .brand {
+    margin-right: var(--bf-space-3);
+  }
+
+  .trigger {
+    padding: 0 var(--bf-space-2);
   }
 }
 
 @media (min-width: 1240px) {
+  .iconLink,
+  .themeToggle {
+    display: flex;
+  }
+
   .launchLong {
     display: inline;
   }
@@ -240,6 +250,6 @@
   }
 
   .brand img {
-    height: 20px;
+    height: 14px;
   }
 }
