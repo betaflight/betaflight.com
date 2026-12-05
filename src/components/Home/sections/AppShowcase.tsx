@@ -4,6 +4,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import navigation from '@site/src/data/navigation.json';
 import features from '@site/src/data/app-features.json';
 import Section from '@site/src/components/bf/Section';
+import StoreLinks from '@site/src/components/bf/StoreLinks';
 import styles from './AppShowcase.module.css';
 
 type Feature = {
@@ -113,9 +114,13 @@ export default function AppShowcase() {
           </div>
         </div>
       </div>
-      <p className={styles.platforms}>
-        Runs in the browser at app.betaflight.com, and as an app for Windows, macOS, Linux and Android. <Link to="/download">All downloads</Link>
-      </p>
+      <div className={styles.platforms}>
+        <p>
+          Runs in the browser at app.betaflight.com, and as an app for Windows, macOS, Linux and Android. Betaflight for iOS is a companion app for iPhone and iPad.{' '}
+          <Link to="/download">All downloads</Link>
+        </p>
+        <StoreLinks />
+      </div>
     </Section>
   );
 }

@@ -1,0 +1,24 @@
+.stores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bf-space-3);
+}
+
+.stores li {
+  margin: 0;
+}
+
+.badge {
+  display: block;
+  border-radius: 6px;
+}
+
+.badge img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
