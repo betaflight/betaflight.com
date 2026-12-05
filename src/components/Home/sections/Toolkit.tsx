@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import navigation from '@site/src/data/navigation.json';
 import siteData from '@site/src/data/site-data.json';
 import Section from '@site/src/components/bf/Section';
+import StoreLinks from '@site/src/components/bf/StoreLinks';
 import styles from './Toolkit.module.css';
 
 function Edge({ label, className }: { label: string; className: string }) {
@@ -45,7 +46,7 @@ export default function Toolkit() {
           <p className={styles.line}>Configure. Tune. Analyse.</p>
           <p className={styles.text}>
             The central application for Betaflight: firmware installation, configuration, tuning, diagnostics and Blackbox flight analysis, all in one place. Use it in the browser, or install it on
-            Windows, macOS, Linux or Android.
+            Windows, macOS, Linux or Android. Betaflight for iOS is a companion app for iPhone and iPad.
           </p>
           <div className={styles.appActions}>
             <a className="bf-button bf-button--primary bf-button--sm" href={navigation.appUrl} target="_blank" rel="noopener noreferrer">
@@ -55,6 +56,7 @@ export default function Toolkit() {
               Downloads
             </Link>
           </div>
+          <StoreLinks className={styles.stores} />
         </article>
 
         <Edge className={styles.edgeFirmware} label="Flash, configure and tune over USB, Bluetooth or the network. Blackbox logs come back for analysis." />

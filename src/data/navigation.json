@@ -1,5 +1,7 @@
 {
   "appUrl": "https://app.betaflight.com",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.betaflight.android",
+  "appStoreUrl": "https://apps.apple.com/app/betaflight/id6817910632",
   "githubUrl": "https://github.com/betaflight",
   "discordUrl": "https://discord.betaflight.com/invite",
   "menus": [
@@ -42,6 +44,14 @@
             {
               "label": "Downloads",
               "to": "/download"
+            },
+            {
+              "label": "Google Play",
+              "href": "https://play.google.com/store/apps/details?id=com.betaflight.android"
+            },
+            {
+              "label": "App Store",
+              "href": "https://apps.apple.com/app/betaflight/id6817910632"
             },
             {
               "label": "Firmware on GitHub",
@@ -319,6 +329,14 @@
         {
           "label": "Downloads",
           "to": "/download"
+        },
+        {
+          "label": "Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.betaflight.android"
+        },
+        {
+          "label": "App Store",
+          "href": "https://apps.apple.com/app/betaflight/id6817910632"
         },
         {
           "label": "Cloud Build options",

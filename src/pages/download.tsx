@@ -5,6 +5,7 @@ import YouTube from 'react-youtube';
 import HomepageFeature from '../components/HomepageFeature';
 import BetaflightLayout from '../components/Layout';
 import AboutCard from '../components/AboutCard';
+import StoreLinks from '@site/src/components/bf/StoreLinks';
 
 type IconElementFeatureProps = {
   Icon: React.ElementType<{ className?: string }>;
@@ -74,9 +75,10 @@ export default function Media() {
                       <a href="https://app.betaflight.com" target="_top" className="fancy-link no-underline">
                         latest version
                       </a>{' '}
-                      directly in your browser.
+                      directly in your browser. Betaflight for iOS is a companion app for iPhone and iPad.
                     </span>
                   </div>
+                  <StoreLinks className="mt-3" />
                 </div>
               </IconElementFeature>
 

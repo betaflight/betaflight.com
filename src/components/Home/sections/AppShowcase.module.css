@@ -122,7 +122,11 @@
   color: var(--bf-text-muted);
 }
 
-.platforms a {
+.platforms p {
+  margin: 0 0 var(--bf-space-3);
+}
+
+.platforms p a {
   color: var(--bf-off-white);
   text-decoration: underline;
   text-decoration-color: var(--bf-yellow);
