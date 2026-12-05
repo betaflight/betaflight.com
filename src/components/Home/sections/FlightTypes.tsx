@@ -14,6 +14,7 @@ type FlightType = {
   link: { label: string; to: string };
   glyph: keyof typeof glyphs;
   image: { src: string; alt: string } | null;
+  isNew?: boolean;
 };
 
 const glyphs = {
@@ -44,6 +45,12 @@ const glyphs = {
       <path className={styles.path} d="M20 79c28-36 80-52 172-56" />
     </>
   ),
+  agriculture: (
+    <>
+      <path className={styles.gate} d="M16 16h168v92H16z" />
+      <path className={styles.path} d="M28 30h140a11 11 0 0 1 0 22H40a11 11 0 0 0 0 22h128a11 11 0 0 1 0 22H28" />
+    </>
+  ),
   micro: (
     <>
       <path className={styles.gate} d="M24 104V40h152v64" />
@@ -64,11 +71,21 @@ export default function FlightTypes() {
   const brokenLinks = useBrokenLinks();
   (flightTypes as FlightType[]).forEach((type) => brokenLinks.collectAnchor(type.id));
   return (
-    <Section id="flight" title="Built for every flight." lede="Racing, freestyle, cinematic, long range and micro. One firmware, configured for the way you fly." tone="graphite" cut>
+    <Section id="flight" title="Built for every flight." lede="Racing, freestyle, cinematic, long range, agriculture and micro. One firmware, configured for the way you fly." tone="graphite" cut>
       <ul className={styles.rail}>
         {(flightTypes as FlightType[]).map((type) => (
           <li key={type.id} id={type.id} className={`${styles.card} bf-skip-target`}>
-            <div className={styles.media}>{type.image ? <img src={type.image.src} alt={type.image.alt} loading="lazy" /> : <Glyph name={type.glyph} />}</div>
+            <div className={styles.media}>
+              {type.isNew && (
+                <span className={styles.badge}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" />
+                  </svg>
+                  New
+                </span>
+              )}
+              {type.image ? <img src={type.image.src} alt={type.image.alt} loading="lazy" /> : <Glyph name={type.glyph} />}
+            </div>
             <div className={styles.body}>
               <h3 className={styles.title}>{type.title}</h3>
               <p className={styles.tagline}>{type.tagline}</p>
