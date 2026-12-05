@@ -188,6 +188,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.png',
       colorMode: {
         defaultMode: 'dark',
         disableSwitch: true,
@@ -198,7 +199,7 @@ const config = {
         hideOnScroll: false,
         logo: {
           alt: 'Betaflight',
-          src: 'img/betaflight/logo_dark.svg',
+          src: 'img/betaflight/wordmark_dark.svg',
         },
         items: mobileNavItems,
       },
