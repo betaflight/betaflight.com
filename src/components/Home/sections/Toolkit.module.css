@@ -58,8 +58,9 @@
   gap: var(--bf-space-5);
 }
 
-.stores {
-  margin-top: var(--bf-space-4);
+.app .stores {
+  margin-top: var(--bf-space-5);
+  justify-content: center;
 }
 
 .edge {

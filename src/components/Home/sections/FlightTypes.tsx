@@ -71,7 +71,7 @@ export default function FlightTypes() {
   const brokenLinks = useBrokenLinks();
   (flightTypes as FlightType[]).forEach((type) => brokenLinks.collectAnchor(type.id));
   return (
-    <Section id="flight" title="Built for every flight." lede="Racing, freestyle, cinematic, long range, agriculture and micro. One firmware, configured for the way you fly." tone="graphite" cut>
+    <Section id="flight" title="Built for every flight." lede="Racing, freestyle, micro, long range, cinematic and agriculture. One firmware, configured for the way you fly." tone="graphite" cut>
       <ul className={styles.rail}>
         {(flightTypes as FlightType[]).map((type) => (
           <li key={type.id} id={type.id} className={`${styles.card} bf-skip-target`}>

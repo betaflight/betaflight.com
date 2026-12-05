@@ -28,17 +28,17 @@
     "image": null
   },
   {
-    "id": "cinematic",
-    "title": "Cinematic FPV",
-    "tagline": "Precision in every frame.",
-    "intro": "Smooth, controlled movement for footage that holds together from the first frame to the last.",
+    "id": "micro",
+    "title": "Micro and whoop",
+    "tagline": "Small aircraft. Serious performance.",
+    "intro": "The same flight control on the smallest all-in-one boards, indoors or out.",
     "capabilities": [
-      { "text": "Rates, RC smoothing and feedforward smoothing for fluid, repeatable camera moves.", "to": "/docs/wiki/guides/current/Feed-Forward-2-0" },
-      { "text": "Dynamic notch and RPM filtering for a stable, well-damped aircraft.", "to": "/docs/wiki/guides/current/DSHOT-RPM-Filtering" },
-      { "text": "Sync your flight video with the Blackbox log in the app.", "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage" }
+      { "text": "Brushed and brushless motor support, chosen when you build the firmware.", "to": "/docs/wiki/guides/current/Build-Options" },
+      { "text": "Onboard SPI ExpressLRS receivers on supported all-in-one boards.", "to": "/docs/wiki/app/receiver-tab" },
+      { "text": "Self-levelling Angle and Horizon modes for learning and flying indoors.", "to": "/docs/wiki/guides/current/Modes" }
     ],
-    "link": { "label": "PID tuning guide", "to": "/docs/wiki/guides/current/PID-Tuning-Guide" },
-    "glyph": "cinematic",
+    "link": { "label": "Getting started", "to": "/docs/wiki/getting-started" },
+    "glyph": "micro",
     "image": null
   },
   {
@@ -56,6 +56,20 @@
     "image": null
   },
   {
+    "id": "cinematic",
+    "title": "Cinematic FPV",
+    "tagline": "Precision in every frame.",
+    "intro": "Smooth, controlled movement for footage that holds together from the first frame to the last.",
+    "capabilities": [
+      { "text": "Rates, RC smoothing and feedforward smoothing for fluid, repeatable camera moves.", "to": "/docs/wiki/guides/current/Feed-Forward-2-0" },
+      { "text": "Dynamic notch and RPM filtering for a stable, well-damped aircraft.", "to": "/docs/wiki/guides/current/DSHOT-RPM-Filtering" },
+      { "text": "Sync your flight video with the Blackbox log in the app.", "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage" }
+    ],
+    "link": { "label": "PID tuning guide", "to": "/docs/wiki/guides/current/PID-Tuning-Guide" },
+    "glyph": "cinematic",
+    "image": null
+  },
+  {
     "id": "agriculture",
     "title": "Agriculture",
     "tagline": "Automate the whole field.",
@@ -69,19 +83,5 @@
     "glyph": "agriculture",
     "image": null,
     "isNew": true
-  },
-  {
-    "id": "micro",
-    "title": "Micro and whoop",
-    "tagline": "Small aircraft. Serious performance.",
-    "intro": "The same flight control on the smallest all-in-one boards, indoors or out.",
-    "capabilities": [
-      { "text": "Brushed and brushless motor support, chosen when you build the firmware.", "to": "/docs/wiki/guides/current/Build-Options" },
-      { "text": "Onboard SPI ExpressLRS receivers on supported all-in-one boards.", "to": "/docs/wiki/app/receiver-tab" },
-      { "text": "Self-levelling Angle and Horizon modes for learning and flying indoors.", "to": "/docs/wiki/guides/current/Modes" }
-    ],
-    "link": { "label": "Getting started", "to": "/docs/wiki/getting-started" },
-    "glyph": "micro",
-    "image": null
   }
 ]
