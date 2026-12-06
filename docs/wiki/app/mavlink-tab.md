@@ -14,6 +14,8 @@ Guided flight and missions use the autopilot. The autopilot is experimental. We 
 
 MAVLink is the protocol that ground stations such as QGroundControl and Mission Planner use. The tab is a small ground station for Betaflight. It does not replace QGroundControl or Mission Planner.
 
+![MAVLink tab connected to SITL, with live telemetry and the settings read over MAVLink](/img/betaflight_app_mavlink_connected.webp)
+
 ## When the Tab Shows
 
 The tab shows only when **Expert Mode** is on.
@@ -79,6 +81,8 @@ The app asks before each command.
 
 Click the map, or enter a latitude and longitude, to select a target. The map shows the aircraft, home and the mission route.
 
+![Armed and flying in Guided after Take off and Go to target](/img/betaflight_app_mavlink_flying.webp)
+
 | Command              | Description                                                                               |
 | -------------------- | ----------------------------------------------------------------------------------------- |
 | **Take off**         | Arms, climbs to **Altitude** and holds there.                                             |
@@ -100,6 +104,8 @@ The flight controller keeps one mission. The Flight Plan tab reads and writes it
 - **Read mission** reads the mission from the flight controller and shows its items.
 - **Upload Flight Plan** replaces the mission on the flight controller with the plan from the Flight Plan tab. The flight controller does not change the mission while it flies it.
 - **Clear mission** deletes the mission on the flight controller.
+
+![A mission uploaded on the ground, with its route on the map and the waypoints that the flight controller did not keep](/img/betaflight_app_mavlink_mission.webp)
 
 MAVLink cannot carry all waypoint types:
 
