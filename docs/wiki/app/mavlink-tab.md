@@ -14,7 +14,7 @@ Guided flight and missions use the autopilot. The autopilot is experimental. We 
 
 MAVLink is the protocol that ground stations such as QGroundControl and Mission Planner use. The tab is a small ground station for Betaflight. It does not replace QGroundControl or Mission Planner.
 
-![MAVLink tab connected to SITL, with live telemetry and the settings read over MAVLink](/img/betaflight_app_mavlink_connected.webp)
+![MAVLink tab connected to SITL, with the link, vehicle, control and telemetry panels](/img/betaflight_app_mavlink_connected.webp)
 
 ## When the Tab Shows
 
