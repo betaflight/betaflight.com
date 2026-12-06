@@ -11,8 +11,39 @@ import autoprefixer from 'autoprefixer';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const navigation = require('./src/data/navigation.json');
+
+const mobileNavItems = [
+  ...navigation.menus.map((menu) => ({
+    label: menu.label,
+    position: 'left',
+    items: menu.groups.flatMap((group) => group.links.map((link) => ('href' in link && link.href ? { label: link.label, href: link.href } : { label: link.label, to: link.to }))),
+  })),
+  { label: 'GitHub', href: navigation.githubUrl, position: 'right' },
+  { label: 'Launch Betaflight App', href: navigation.appUrl, position: 'right', className: 'bf-mobile-launch' },
+];
 
 dotenv.config();
+
+const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF';
+const basePath = process.env.BASE_PATH ?? '/';
+const fontUrl = (/** @type {string} */ file) => `${basePath}fonts/${file}`;
+/** @type {{ family: string; style: string; weight: string; file: string; range: string }[]} */
+const fonts = [
+  { family: 'Barlow Condensed', style: 'normal', weight: '500', file: 'barlow-condensed-latin-500-normal.woff2', range: LATIN },
+  { family: 'Barlow Condensed', style: 'normal', weight: '600', file: 'barlow-condensed-latin-600-normal.woff2', range: LATIN },
+  { family: 'Barlow Condensed', style: 'normal', weight: '700', file: 'barlow-condensed-latin-700-normal.woff2', range: LATIN },
+  { family: 'Barlow Condensed', style: 'normal', weight: '800', file: 'barlow-condensed-latin-800-normal.woff2', range: LATIN },
+  { family: 'Barlow Condensed', style: 'italic', weight: '700', file: 'barlow-condensed-latin-700-italic.woff2', range: LATIN },
+  { family: 'Inter Variable', style: 'normal', weight: '100 900', file: 'inter-latin-wght-normal.woff2', range: LATIN },
+  { family: 'Inter Variable', style: 'normal', weight: '100 900', file: 'inter-latin-ext-wght-normal.woff2', range: LATIN_EXT },
+  { family: 'JetBrains Mono Variable', style: 'normal', weight: '100 800', file: 'jetbrains-mono-latin-wght-normal.woff2', range: LATIN },
+];
+const fontFaces = fonts
+  .map((f) => `@font-face{font-family:'${f.family}';font-style:${f.style};font-display:swap;font-weight:${f.weight};src:url(${fontUrl(f.file)}) format('woff2');unicode-range:${f.range}}`)
+  .join('');
+const preloadFonts = ['barlow-condensed-latin-800-normal.woff2', 'barlow-condensed-latin-600-normal.woff2', 'barlow-condensed-latin-700-normal.woff2', 'inter-latin-wght-normal.woff2'];
 
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.dracula;
@@ -22,7 +53,7 @@ const sortDescending = new Set(['release']);
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Betaflight',
-  tagline: 'Pushing the limits of UAV performance',
+  tagline: 'Flight without limits. Open-source flight control. Uncompromising performance.',
   url: process.env.URL ?? 'http://localhost:3000',
   baseUrl: process.env.BASE_PATH ?? '/',
   trailingSlash: false,
@@ -52,11 +83,23 @@ const config = {
 
   themes: ['@docusaurus/theme-mermaid'],
 
+  customFields: {
+    searchApiUrl: process.env.SEARCH_API_URL ?? 'https://search.betaflight.com',
+  },
+
+  headTags: [
+    ...preloadFonts.map((file) => ({
+      tagName: 'link',
+      attributes: { rel: 'preload', href: fontUrl(file), as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
+    })),
+    { tagName: 'style', attributes: {}, innerHTML: fontFaces },
+  ],
+
   scripts: [
     {
       src: 'https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js',
       'data-app-id': 'CDC108A1-CA11-4111-B086-0474C07C3D0F',
-      async: false,
+      defer: true,
     },
   ],
 
@@ -79,7 +122,6 @@ const config = {
       }),
     ],
     'docusaurus-plugin-sass',
-    require.resolve('docusaurus-lunr-search'),
     async function tailwind() {
       return {
         name: 'docusaurus-tailwindcss',
@@ -122,7 +164,13 @@ const config = {
         },
         blog: false,
         theme: {
-          customCss: [require.resolve('./src/css/mermaid.scss'), require.resolve('./src/css/custom.css'), require.resolve('./src/css/tailwind.scss')],
+          customCss: [
+            require.resolve('./src/css/tokens.css'),
+            require.resolve('./src/css/mermaid.scss'),
+            require.resolve('./src/css/custom.css'),
+            require.resolve('./src/css/tailwind.scss'),
+            require.resolve('./src/css/base.css'),
+          ],
         },
       }),
     ],
@@ -140,179 +188,23 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.png',
       colorMode: {
         defaultMode: 'dark',
-        disableSwitch: false,
-        respectPrefersColorScheme: true,
+        disableSwitch: true,
+        respectPrefersColorScheme: false,
       },
       navbar: {
-        title: 'Betaflight',
+        style: 'dark',
+        hideOnScroll: false,
         logo: {
-          alt: 'Betaflight Logo',
-          src: 'img/betaflight/icon_light.svg',
-          srcDark: 'img/betaflight/icon_dark.svg',
+          alt: 'Betaflight',
+          src: 'img/betaflight/wordmark_dark.svg',
         },
-        items: [
-          //   {
-          //     type: 'doc',
-          //     docId: 'wiki',
-          //     position: 'left',
-          //     label: 'Wiki',
-          //   },
-          {
-            type: 'docSidebar',
-            sidebarId: 'wiki',
-            position: 'left',
-            label: 'Wiki',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'development',
-            position: 'left',
-            label: 'Development',
-          },
-          {
-            to: '/download',
-            label: 'Download',
-            position: 'left',
-          },
-          {
-            to: '/stats',
-            label: 'Stats',
-            position: 'left',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'sponsors',
-            position: 'left',
-            label: 'Sponsors',
-          },
-          {
-            to: '/blog',
-            label: 'Blog',
-            position: 'right',
-          },
-          {
-            label: 'Apps',
-            position: 'right',
-            items: [
-              {
-                label: 'Blackbox Explorer',
-                href: 'https://blackbox.betaflight.com',
-              },
-              {
-                label: 'Betaflight App',
-                href: 'https://app.betaflight.com/',
-              },
-            ],
-          },
-          {
-            label: 'GitHub',
-            position: 'right',
-            items: [
-              {
-                label: 'Firmware',
-                href: 'https://github.com/betaflight/betaflight',
-              },
-              {
-                label: 'App',
-                href: 'https://github.com/betaflight/betaflight-app',
-              },
-              {
-                label: 'Blackbox Explorer',
-                href: 'https://github.com/betaflight/blackbox-log-viewer',
-              },
-              {
-                label: 'Website',
-                href: 'https://github.com/betaflight/betaflight.com',
-              },
-              {
-                label: 'Support Explorer',
-                href: 'https://github.com/betaflight/betaflight-support-explorer',
-              },
-              {
-                label: 'Targets',
-                href: 'https://github.com/betaflight/config',
-              },
-            ],
-          },
-        ],
+        items: mobileNavItems,
       },
       footer: {
         style: 'dark',
-        logo: {
-          src: 'img/betaflight/icon_dark.svg',
-        },
-        links: [
-          {
-            title: 'Youtube',
-            items: [
-              {
-                label: 'Joshua Bardwell',
-                href: 'https://www.youtube.com/channel/UCX3eufnI7A2I7IkKHZn8KSQ',
-                icon: 'youtube',
-              },
-              {
-                label: 'Ivan Efimov',
-                href: 'https://www.youtube.com/channel/UCQtdpSBYlsWH6_m1Us_d8dg',
-                icon: 'youtube',
-              },
-            ],
-          },
-          {
-            title: 'Links',
-            items: [
-              {
-                label: 'Oscar Liang',
-                href: 'https://oscarliang.com/',
-                icon: 'site',
-              },
-              {
-                label: 'VitroidFPV',
-                href: 'https://www.vitroidfpv.com/',
-                icon: 'site',
-              },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Discord',
-                href: 'https://discord.betaflight.com/invite',
-                icon: 'discord',
-              },
-              {
-                label: 'IntoFPV',
-                href: 'https://intofpv.com/',
-                icon: 'forum',
-              },
-            ],
-          },
-          {
-            title: 'Feeds',
-            items: [
-              {
-                label: 'RSS',
-                href: '/blog/rss.xml',
-                icon: 'blog',
-                target: '_blank',
-              },
-              {
-                label: 'Atom',
-                href: '/blog/atom.xml',
-                icon: 'blog',
-                target: '_blank',
-              },
-              {
-                label: 'JSON',
-                href: '/blog/feed.json',
-                icon: 'blog',
-                target: '_blank',
-              },
-            ],
-          },
-        ],
         copyright: `Copyright © ${new Date().getFullYear()} Betaflight LLC. All rights reserved.`,
       },
       prism: {

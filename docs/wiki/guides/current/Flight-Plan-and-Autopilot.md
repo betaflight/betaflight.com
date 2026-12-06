@@ -2,9 +2,9 @@
 
 The autopilot flies the aircraft through a list of GPS waypoints. This list is the flight plan. The flight controller keeps the flight plan in its configuration. You make the flight plan in the [Flight Plan tab](/docs/wiki/app/flight-plan-tab) of the Betaflight App, with the `waypoint` CLI command, or with a MAVLink ground station.
 
-:::danger Simulation only
+:::warning New feature
 
-The autopilot is experimental. We test it only in simulation (SITL). Do not fly it on a real aircraft. Do not arm a real aircraft with the AUTOPILOT mode on a switch.
+The autopilot is new. Before you fly a mission on a real aircraft, fly it in simulation (SITL). For the first flights, fly in an open area and be ready to set the AUTOPILOT switch to off to get control.
 
 :::
 

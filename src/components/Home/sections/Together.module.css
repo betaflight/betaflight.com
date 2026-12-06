@@ -1,0 +1,128 @@
+.pathways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--bf-line);
+}
+
+.pathways li {
+  margin: 0;
+  padding: var(--bf-space-5) 0;
+  border-bottom: 1px solid var(--bf-line);
+}
+
+.pTitle {
+  font: 700 1.5rem / 1 var(--bf-font-display);
+  text-transform: uppercase;
+  color: var(--bf-off-white);
+  margin: 0 0 var(--bf-space-2);
+}
+
+.pText {
+  font-size: var(--bf-text-sm);
+  line-height: 1.55;
+  color: var(--bf-text-muted);
+  margin: 0 0 var(--bf-space-3);
+  max-width: 40ch;
+}
+
+.lower {
+  display: grid;
+  gap: var(--bf-space-7);
+  margin-top: var(--bf-space-8);
+}
+
+.subhead {
+  font: 700 1.4rem / 1 var(--bf-font-display);
+  text-transform: uppercase;
+  color: var(--bf-off-white);
+  margin: 0 0 var(--bf-space-3);
+}
+
+.text {
+  font-size: var(--bf-text-sm);
+  line-height: 1.55;
+  color: var(--bf-text-muted);
+  margin: 0 0 var(--bf-space-4);
+  max-width: 56ch;
+}
+
+.avatars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bf-space-2);
+}
+
+.avatars li {
+  margin: 0;
+}
+
+.avatars a {
+  display: block;
+  border: 1px solid var(--bf-line);
+}
+
+.avatars a:hover {
+  border-color: var(--bf-yellow);
+}
+
+.avatars img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  filter: grayscale(1);
+  transition: filter var(--bf-base) var(--bf-ease);
+}
+
+.avatars a:hover img,
+.avatars a:focus-visible img {
+  filter: none;
+}
+
+.donate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bf-space-3);
+}
+
+.sponsors {
+  margin-top: var(--bf-space-8);
+  padding-top: var(--bf-space-6);
+  border-top: 1px solid var(--bf-line);
+}
+
+.sponsorsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--bf-space-4);
+  margin-bottom: var(--bf-space-4);
+}
+
+.sponsorBanner :global(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 720px) {
+  .pathways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--bf-space-6);
+  }
+}
+
+@media (min-width: 1100px) {
+  .pathways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lower {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--bf-space-9);
+  }
+}
