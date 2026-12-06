@@ -112,9 +112,9 @@ MAVLink cannot carry all waypoint types:
 - MAVLink has no figure 8. The aircraft holds in place.
 - MAVLink has no yaw rate limit. The app does not send **Yaw Rate Cap** waypoints.
 
-After an upload, the app reads the mission back. It shows each waypoint that the flight controller did not keep, with the waypoint number from the Flight Plan tab. Firmware without the mission round trip changes ([betaflight/betaflight#16142](https://github.com/betaflight/betaflight/pull/16142)) does not keep the speed of each waypoint, and flies all waypoints as **Fly By**.
+After an upload, the app reads the mission back. It shows each waypoint that the flight controller did not keep, with the waypoint number from the Flight Plan tab. Firmware without the mission round trip changes ([betaflight/betaflight#16142](https://github.com/betaflight/betaflight/pull/16142)) does not keep the speed of each waypoint, and flies each **Fly Over** waypoint as **Fly By**.
 
-If the mission on the flight controller changes after you read it, for example from the CLI or the Flight Plan tab, the tab shows a warning. Read the mission again.
+If the mission on the flight controller changes after you read it, for example from the CLI or the Flight Plan tab, the tab shows a warning. Read the mission again. Firmware without [betaflight/betaflight#16142](https://github.com/betaflight/betaflight/pull/16142) has no mission ID. The tab then compares only the number of items, so it does not show a warning when a change keeps the same number of items. Read the mission again after you change it.
 
 ## Settings
 
@@ -135,7 +135,8 @@ The MAVLink and ground station settings of the flight controller. A change appli
 ## Test with SITL
 
 1. Build and start SITL: `make TARGET=SITL`, then `./obj/main/betaflight_SITL.elf`. UART*n* is `tcp://127.0.0.1:576n`.
-2. Connect the app over MSP to `tcp://127.0.0.1:5761`. In the CLI, enter `serial 1 512 115200 57600 115200 115200` and `save`. This sets MAVLink on UART2.
-3. In the MAVLink tab, connect to `tcp://127.0.0.1:5762`. In a browser, start `websockify 5862 127.0.0.1:5762` and connect to `ws://127.0.0.1:5862`.
+2. Connect the app over MSP to UART1. The desktop app connects to `tcp://127.0.0.1:5761`. A browser cannot open a TCP port, so start `websockify 127.0.0.1:6761 127.0.0.1:5761` and connect to `ws://127.0.0.1:6761`. Refer to [Connect the Betaflight App](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo#connect-the-betaflight-app).
+3. In the CLI, enter `serial 1 512 115200 57600 115200 115200` and `save`. This sets MAVLink on UART2. On SITL, `save` stops the SITL program. Start SITL again from the same directory, because SITL reads `eeprom.bin` from the current directory.
+4. In the MAVLink tab, connect to `tcp://127.0.0.1:5762`. In a browser, start `websockify 127.0.0.1:5862 127.0.0.1:5762` and connect to `ws://127.0.0.1:5862`.
 
 To fly guided and missions in SITL with Gazebo, refer to [Testing the Autopilot in SITL](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo).
