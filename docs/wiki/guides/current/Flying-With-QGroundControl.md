@@ -245,7 +245,7 @@ The default action is `OFF`. Set an action before you fly.
 
 With `AUTO-LAND` in altitude hold, the quad slows to `ap_landing_descent_rate` below 10 m.
 
-To stop the failsafe, connect the ground station again and change the flight mode, or send a go-to, pause, land or mission start command. `NAV_RETURN_TO_LAUNCH` does not stop the failsafe, so change to the RTL mode instead. QGroundControl cannot send these commands yet, so send them from MAVProxy. Refer to [Limits](#limits). If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
+To stop the failsafe, connect the ground station again and change the flight mode, or send a go-to, pause, land, RTL or mission start command. QGroundControl cannot send these commands yet, so send them from MAVProxy. Refer to [Limits](#limits). If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
 
 When the radio link fails, the result depends on the stick source:
 
