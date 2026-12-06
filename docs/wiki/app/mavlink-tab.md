@@ -135,8 +135,8 @@ The MAVLink and ground station settings of the flight controller. A change appli
 ## Test with SITL
 
 1. Build and start SITL: `make TARGET=SITL`, then `./obj/main/betaflight_SITL.elf`. UART*n* is `tcp://127.0.0.1:576n`.
-2. Connect the app over MSP to UART1. The desktop app connects to `tcp://127.0.0.1:5761`. A browser cannot open a TCP port, so start `websockify 127.0.0.1:6761 127.0.0.1:5761` and connect to `ws://127.0.0.1:6761`. Refer to [Connect the Betaflight App](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo#connect-the-betaflight-app).
-3. In the CLI, enter `serial 1 512 115200 57600 115200 115200` and `save`. This sets MAVLink on UART2. On SITL, `save` stops the SITL program. Start SITL again from the same directory, because SITL reads `eeprom.bin` from the current directory.
-4. In the MAVLink tab, connect to `tcp://127.0.0.1:5762`. In a browser, start `websockify 127.0.0.1:5862 127.0.0.1:5762` and connect to `ws://127.0.0.1:5862`.
+2. Connect the app over MSP to UART1. The desktop app connects to `tcp://127.0.0.1:5761`. A browser cannot open a TCP port. For the browser app, start `websockify 127.0.0.1:6761 127.0.0.1:5761` in a terminal and connect to `ws://127.0.0.1:6761`. Refer to [Connect the Betaflight App](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo#connect-the-betaflight-app).
+3. In the CLI, enter `serial 1 512 115200 57600 115200 115200` and `save`. This sets MAVLink on UART2. On SITL, `save` and the **Save** button in the tab stop the SITL program. Start SITL again from the same directory, because SITL reads `eeprom.bin` from the current directory.
+4. In the MAVLink tab, connect to `tcp://127.0.0.1:5762`. For the browser app, start `websockify 127.0.0.1:5862 127.0.0.1:5762` in a terminal and connect to `ws://127.0.0.1:5862`.
 
 To fly guided and missions in SITL with Gazebo, refer to [Testing the Autopilot in SITL](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo).
