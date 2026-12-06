@@ -68,31 +68,6 @@
   }
 }
 
-.navbar {
-  @apply p-4 bg-transparent h-fit shadow-none;
-
-  &__inner {
-    @apply backdrop-blur-md dark:bg-neutral-900/40 bg-neutral-400/20 h-fit p-3 rounded-full shadow-xl outline outline-2 outline-neutral-500/10;
-  }
-
-  &--fixed-top {
-    @apply w-full fixed;
-  }
-
-  .navbar__items {
-    svg {
-      @apply inline-block;
-    }
-  }
-  &__search-input {
-    @apply bg-neutral-500/10 focus-visible:outline-primary-500 focus-visible:outline-2 focus-visible:outline #{!important};
-  }
-}
-
-.container {
-  @apply pt-24 #{!important};
-}
-
 .breadcrumbs {
   @apply flex flex-row items-center;
   &__item {
@@ -112,10 +87,6 @@
       @apply bg-primary-600/20;
     }
   }
-}
-
-aside.theme-doc-sidebar-container > div {
-  @apply h-fit pt-20 #{!important};
 }
 
 .theme-doc-sidebar-container {
@@ -192,7 +163,7 @@ nav.menu.thin-scrollbar {
 
 .sidebar_node_modules-\@docusaurus-theme-classic-lib-theme-DocSidebar-Desktop-styles-module,
 .sidebar_njMd {
-  @apply overflow-y-visible pt-0 max-h-[90vh] #{!important};
+  @apply overflow-y-visible max-h-[90vh] #{!important};
 }
 
 .menu_node_modules-\@docusaurus-theme-classic-lib-theme-DocSidebar-Desktop-Content-styles-module,

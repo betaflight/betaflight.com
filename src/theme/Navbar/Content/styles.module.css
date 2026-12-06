@@ -1,0 +1,255 @@
+.inner {
+  max-width: var(--bf-max);
+  margin: 0 auto;
+  width: 100%;
+  height: var(--bf-nav-h);
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: var(--bf-space-4);
+  padding: 0 var(--bf-gutter);
+}
+
+.left {
+  flex: 1 1 auto;
+}
+
+.right {
+  flex: 0 0 auto;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--bf-space-2);
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-right: var(--bf-space-5);
+  flex-shrink: 0;
+}
+
+.brand img {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.menus {
+  display: none;
+}
+
+.triggers {
+  display: flex;
+  gap: var(--bf-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 40px;
+  padding: 0 var(--bf-space-3);
+  border: 0;
+  background: none;
+  color: var(--bf-text-muted);
+  font: 500 var(--bf-text-sm) / 1 var(--bf-font-body);
+  cursor: pointer;
+  border-radius: var(--bf-radius-sm);
+  transition: color var(--bf-fast) var(--bf-ease);
+}
+
+.trigger:hover,
+.triggerOpen {
+  color: var(--bf-off-white);
+}
+
+.triggerOpen {
+  box-shadow: inset 0 -2px 0 var(--bf-yellow);
+  border-radius: 0;
+}
+
+.chevron {
+  width: 10px;
+  height: 6px;
+  transition: transform var(--bf-base) var(--bf-ease);
+}
+
+.triggerOpen .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--bf-nav-h);
+  z-index: var(--bf-z-menu);
+  background: rgba(10, 10, 12, 0.98);
+  border-bottom: 1px solid var(--bf-line-strong);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.panelOpen {
+  animation: panelIn var(--bf-base) var(--bf-ease);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.panelInner {
+  max-width: var(--bf-max);
+  margin: 0 auto;
+  padding: var(--bf-space-7) var(--bf-gutter) var(--bf-space-8);
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) repeat(2, minmax(0, 1fr));
+  gap: var(--bf-space-7);
+}
+
+.panelIntro {
+  border-left: 2px solid var(--bf-yellow);
+  padding-left: var(--bf-space-5);
+}
+
+.panelTitle {
+  font: 700 2.5rem / 0.95 var(--bf-font-display);
+  text-transform: uppercase;
+  color: var(--bf-off-white);
+  margin: 0 0 var(--bf-space-3);
+}
+
+.panelText {
+  color: var(--bf-text-muted);
+  font-size: var(--bf-text-md);
+  max-width: 28ch;
+  margin: 0;
+}
+
+.panelGroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--bf-space-1);
+}
+
+.groupTitle {
+  font: 600 var(--bf-text-sm) / 1 var(--bf-font-body);
+  color: var(--bf-titanium);
+  margin: 0 0 var(--bf-space-4);
+  padding-bottom: var(--bf-space-3);
+  border-bottom: 1px solid var(--bf-line);
+}
+
+.menuLink {
+  display: block;
+  padding: var(--bf-space-2) var(--bf-space-3);
+  margin-left: calc(var(--bf-space-3) * -1);
+  border-radius: var(--bf-radius-sm);
+  color: var(--bf-off-white);
+  text-decoration: none;
+  transition: background-color var(--bf-fast) var(--bf-ease);
+}
+
+.menuLink:hover {
+  background: var(--bf-graphite);
+  color: var(--bf-off-white);
+  text-decoration: none;
+}
+
+.menuLink:hover .menuLinkLabel {
+  color: var(--bf-yellow);
+}
+
+.menuLinkLabel {
+  display: block;
+  font-weight: 600;
+  font-size: var(--bf-text-md);
+}
+
+.menuLinkDescription {
+  display: block;
+  font-size: var(--bf-text-sm);
+  color: var(--bf-text-muted);
+  margin-top: 2px;
+}
+
+.iconLink {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--bf-text-muted);
+  border-radius: var(--bf-radius-sm);
+}
+
+.iconLink:hover {
+  color: var(--bf-off-white);
+}
+
+.iconLink svg {
+  width: 20px;
+  height: 20px;
+}
+
+.themeToggle {
+  display: none;
+}
+
+.launchLong {
+  display: none;
+}
+
+@media (min-width: 997px) {
+  .menus {
+    display: block;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 1239px) {
+  .brand {
+    margin-right: var(--bf-space-3);
+  }
+
+  .trigger {
+    padding: 0 var(--bf-space-2);
+  }
+}
+
+@media (min-width: 1240px) {
+  .iconLink,
+  .themeToggle {
+    display: flex;
+  }
+
+  .launchLong {
+    display: inline;
+  }
+
+  .launchShort {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    margin-right: 0;
+  }
+
+  .brand img {
+    height: 14px;
+  }
+}

@@ -1,0 +1,87 @@
+/**
+ * Betaflight design tokens.
+ * Every page, component and the docs theme reads from these. See DESIGN.md.
+ * The font files are self-hosted in static/fonts and declared in docusaurus.config.mjs, so they can be preloaded.
+ */
+
+:root {
+  /* Brand palette */
+  --bf-yellow: #ffbb00;
+  --bf-yellow-strong: #ffc933;
+  --bf-carbon: #0a0a0c;
+  --bf-graphite: #191c21;
+  --bf-graphite-raised: #22262d;
+  --bf-titanium: #9299a3;
+  --bf-off-white: #f5f5f5;
+  --bf-signal-red: #e5484d;
+  --bf-signal-cyan: #5ad8e6;
+
+  /* Type */
+  --bf-font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --bf-font-body: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --bf-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bf-text-xs: 0.75rem;
+  --bf-text-sm: 0.875rem;
+  --bf-text-md: 1rem;
+  --bf-text-lg: 1.125rem;
+  --bf-text-xl: 1.375rem;
+  --bf-display-sm: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --bf-display-md: clamp(2.75rem, 1.8rem + 4vw, 4.75rem);
+  --bf-display-lg: clamp(3.5rem, 1.6rem + 8vw, 9rem);
+
+  /* Space (4px base) */
+  --bf-space-1: 0.25rem;
+  --bf-space-2: 0.5rem;
+  --bf-space-3: 0.75rem;
+  --bf-space-4: 1rem;
+  --bf-space-5: 1.5rem;
+  --bf-space-6: 2rem;
+  --bf-space-7: 3rem;
+  --bf-space-8: 4rem;
+  --bf-space-9: 6rem;
+  --bf-space-10: 9rem;
+  --bf-section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --bf-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --bf-max: 1360px;
+
+  /* Shape: one angle, used for every cut edge */
+  --bf-angle: 1.75rem;
+  --bf-radius-sm: 4px;
+  --bf-radius-md: 8px;
+
+  /* Motion */
+  --bf-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --bf-fast: 140ms;
+  --bf-base: 240ms;
+  --bf-slow: 600ms;
+
+  /* Layers */
+  --bf-z-nav: 200;
+  --bf-z-menu: 210;
+  --bf-z-overlay: 300;
+
+  /* Navbar */
+  --bf-nav-h: 64px;
+
+  /* Surfaces and text. The site is dark only. */
+  --bf-bg: var(--bf-carbon);
+  --bf-bg-alt: #101114;
+  --bf-surface: var(--bf-graphite);
+  --bf-surface-raised: var(--bf-graphite-raised);
+  --bf-text: var(--bf-off-white);
+  --bf-text-muted: #a9afb8;
+  --bf-line: rgba(245, 245, 245, 0.1);
+  --bf-line-strong: rgba(245, 245, 245, 0.22);
+  --bf-accent-text: var(--bf-yellow);
+  --bf-focus: var(--bf-yellow);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bf-fast: 0ms;
+    --bf-base: 0ms;
+    --bf-slow: 0ms;
+  }
+}

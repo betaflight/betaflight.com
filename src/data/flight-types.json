@@ -1,0 +1,87 @@
+[
+  {
+    "id": "racing",
+    "title": "Racing",
+    "tagline": "Every millisecond matters.",
+    "intro": "Sharp, predictable response lap after lap, from the start line to the last gate.",
+    "capabilities": [
+      { "text": "RPM filtering with bidirectional DShot keeps gyro data clean, so other filtering can stay light.", "to": "/docs/wiki/guides/current/DSHOT-RPM-Filtering" },
+      { "text": "Feedforward turns stick movement into immediate response.", "to": "/docs/wiki/guides/current/Feed-Forward-2-0" },
+      { "text": "Launch control holds the quad steady for a consistent start.", "to": "/docs/wiki/guides/current/Launch-Control" }
+    ],
+    "link": { "label": "PID tuning guide", "to": "/docs/wiki/guides/current/PID-Tuning-Guide" },
+    "glyph": "racing",
+    "image": null
+  },
+  {
+    "id": "freestyle",
+    "title": "Freestyle",
+    "tagline": "Freedom in every movement.",
+    "intro": "Hold the line through flips, rolls and throttle punches, then recover when it goes wrong.",
+    "capabilities": [
+      { "text": "Air mode keeps full control authority at zero throttle.", "to": "/docs/wiki/guides/current/Modes" },
+      { "text": "I-term relax and anti-gravity keep the quad on line through fast moves and throttle changes.", "to": "/docs/wiki/guides/current/I-Term-Relax-Explained" },
+      { "text": "Flip over after crash (turtle mode) gets you back in the air.", "to": "/docs/wiki/guides/current/Modes" }
+    ],
+    "link": { "label": "Freestyle tuning principles", "to": "/docs/wiki/guides/current/Freestyle-Tuning-Principles" },
+    "glyph": "freestyle",
+    "image": null
+  },
+  {
+    "id": "micro",
+    "title": "Micro and whoop",
+    "tagline": "Small aircraft. Serious performance.",
+    "intro": "The same flight control on the smallest all-in-one boards, indoors or out.",
+    "capabilities": [
+      { "text": "Brushed and brushless motor support, chosen when you build the firmware.", "to": "/docs/wiki/guides/current/Build-Options" },
+      { "text": "Onboard SPI ExpressLRS receivers on supported all-in-one boards.", "to": "/docs/wiki/app/receiver-tab" },
+      { "text": "Self-levelling Angle and Horizon modes for learning and flying indoors.", "to": "/docs/wiki/guides/current/Modes" }
+    ],
+    "link": { "label": "Getting started", "to": "/docs/wiki/getting-started" },
+    "glyph": "micro",
+    "image": null
+  },
+  {
+    "id": "long-range",
+    "title": "Long range",
+    "tagline": "Explore beyond.",
+    "intro": "GPS-assisted features that help bring the aircraft home.",
+    "capabilities": [
+      { "text": "GPS Rescue flies the aircraft back if the radio link fails, or when you flip a switch.", "to": "/docs/wiki/guides/current/GPS-Rescue" },
+      { "text": "Altitude Hold and Position Hold.", "to": "/docs/wiki/guides/current/Position-Hold-2025-12" },
+      { "text": "Waypoint flight plans and autopilot, a Cloud Build option.", "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot" }
+    ],
+    "link": { "label": "GPS guide", "to": "/docs/wiki/guides/current/Gps" },
+    "glyph": "longRange",
+    "image": null
+  },
+  {
+    "id": "cinematic",
+    "title": "Cinematic FPV",
+    "tagline": "Precision in every frame.",
+    "intro": "Smooth, controlled movement for footage that holds together from the first frame to the last.",
+    "capabilities": [
+      { "text": "Rates, RC smoothing and feedforward smoothing for fluid, repeatable camera moves.", "to": "/docs/wiki/guides/current/Feed-Forward-2-0" },
+      { "text": "Dynamic notch and RPM filtering for a stable, well-damped aircraft.", "to": "/docs/wiki/guides/current/DSHOT-RPM-Filtering" },
+      { "text": "Sync your flight video with the Blackbox log in the app.", "to": "/docs/wiki/guides/current/Black-Box-logging-and-usage" }
+    ],
+    "link": { "label": "PID tuning guide", "to": "/docs/wiki/guides/current/PID-Tuning-Guide" },
+    "glyph": "cinematic",
+    "image": null
+  },
+  {
+    "id": "agriculture",
+    "title": "Agriculture",
+    "tagline": "Automate the whole field.",
+    "intro": "Automated flight and switched outputs for aircraft that spray, spread and survey paddocks, crops and orchards.",
+    "capabilities": [
+      { "text": "Position Hold and Altitude Hold keep the aircraft at a fixed spot and height at the flick of a switch.", "to": "/docs/wiki/guides/current/Position-Hold-2025-12" },
+      { "text": "Plan a route across the field in the app's Flight Plan tab, and the autopilot flies it.", "to": "/docs/wiki/app/flight-plan-tab" },
+      { "text": "PINIO gives you up to four switched outputs to turn spray heads, spreaders and other equipment on and off from a mode.", "to": "/docs/wiki/guides/current/Pinio-and-PinioBox" }
+    ],
+    "link": { "label": "Flight Plan and Autopilot", "to": "/docs/wiki/guides/current/Flight-Plan-and-Autopilot" },
+    "glyph": "agriculture",
+    "image": null,
+    "isNew": true
+  }
+]

@@ -1,0 +1,280 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bf-carbon);
+  color: var(--bf-off-white);
+  padding: clamp(3rem, 2rem + 4vw, 6rem) 0 clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--bf-angle)));
+  isolation: isolate;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(245, 245, 245, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 245, 245, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 12, 0.92) 0%, rgba(10, 10, 12, 0.6) 55%, rgba(10, 10, 12, 0.3) 100%);
+}
+
+.mediaVideo,
+.mediaPoster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaVideo {
+    display: none;
+  }
+}
+
+.inner {
+  max-width: var(--bf-max);
+  margin: 0 auto;
+  padding: 0 var(--bf-gutter);
+  position: relative;
+}
+
+.main {
+  display: grid;
+  align-items: center;
+  gap: var(--bf-space-6);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: var(--bf-font-display);
+  font-weight: 800;
+  font-size: var(--bf-display-lg);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0 0 var(--bf-space-6);
+  color: var(--bf-off-white);
+}
+
+.title span {
+  display: block;
+  animation: rise var(--bf-slow) var(--bf-ease) both;
+}
+
+.title span + span {
+  animation-delay: 90ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+}
+
+.tagline {
+  font-family: var(--bf-font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--bf-yellow);
+  margin: 0 0 var(--bf-space-4);
+  max-width: 24ch;
+}
+
+.description {
+  font-size: var(--bf-text-lg);
+  line-height: 1.55;
+  color: #c6cbd2;
+  max-width: 34rem;
+  margin: 0 0 var(--bf-space-6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bf-space-3);
+}
+
+.statement {
+  margin: var(--bf-space-5) 0 0;
+  font-size: var(--bf-text-sm);
+  color: var(--bf-titanium);
+}
+
+.visual {
+  position: relative;
+  margin: 0 calc(var(--bf-gutter) * -0.5);
+}
+
+.viewfinder {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--bf-off-white);
+}
+
+.visualNote {
+  position: absolute;
+  right: 4%;
+  bottom: -0.25rem;
+  margin: 0;
+  font: 500 var(--bf-text-xs) / 1 var(--bf-font-body);
+  color: var(--bf-titanium);
+}
+
+.frame {
+  opacity: 0.55;
+}
+
+.horizon {
+  stroke: var(--bf-off-white);
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.ladder {
+  stroke: var(--bf-off-white);
+  stroke-width: 2;
+  opacity: 0.45;
+  font: 500 15px var(--bf-font-mono);
+}
+
+.ladder text {
+  fill: var(--bf-off-white);
+  stroke: none;
+}
+
+.gates path {
+  stroke: var(--bf-titanium);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.flightPath {
+  fill: none;
+  stroke: var(--bf-yellow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.8s var(--bf-ease) 250ms forwards;
+}
+
+.crosshair {
+  opacity: 0.9;
+}
+
+.osd {
+  font: 600 20px var(--bf-font-mono);
+  fill: var(--bf-off-white);
+  letter-spacing: 0.04em;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.telemetry {
+  margin: var(--bf-space-6) 0 0;
+  border-top: 1px solid var(--bf-line);
+  padding-top: var(--bf-space-4);
+}
+
+.telemetry svg {
+  display: block;
+  width: 100%;
+  height: clamp(56px, 8vw, 96px);
+  overflow: visible;
+}
+
+.traceSetpoint,
+.traceGyro {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.2s linear 400ms forwards;
+}
+
+.traceSetpoint {
+  stroke: var(--bf-yellow);
+  stroke-width: 2;
+}
+
+.traceGyro {
+  stroke: var(--bf-off-white);
+  stroke-width: 1.25;
+  opacity: 0.85;
+}
+
+.telemetry figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bf-space-2) var(--bf-space-5);
+  margin-top: var(--bf-space-3);
+  font-size: var(--bf-text-xs);
+  color: var(--bf-titanium);
+}
+
+.keySetpoint::before,
+.keyGyro::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+
+.keySetpoint::before {
+  background: var(--bf-yellow);
+}
+
+.keyGyro::before {
+  background: var(--bf-off-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flightPath,
+  .traceSetpoint,
+  .traceGyro {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 997px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    min-height: min(calc(100vh - var(--bf-nav-h) - 12rem), 640px);
+  }
+
+  .visual {
+    margin: 0 calc(var(--bf-gutter) * -1) 0 calc(var(--bf-space-9) * -1);
+  }
+}

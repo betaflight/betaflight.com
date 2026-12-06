@@ -8,3 +8,8 @@
 /setup /docs/wiki/getting-started/setup-guide 301
 /wiki /docs/wiki 301
 /docs/wiki/configurator /docs/wiki/app 301
+/blackbox /docs/wiki/guides/current/Black-Box-logging-and-usage 301
+/blackbox-explorer /docs/wiki/guides/current/Black-Box-logging-and-usage 301
+/configurator /docs/wiki/app 301
+/getting-started /docs/wiki/getting-started 301
+/docs /docs/wiki 301

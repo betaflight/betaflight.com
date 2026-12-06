@@ -1,0 +1,62 @@
+.section {
+  position: relative;
+  padding: var(--bf-section-y) 0;
+  color: var(--bf-text);
+}
+
+.carbon {
+  background: var(--bf-carbon);
+}
+
+.graphite {
+  background: var(--bf-graphite);
+}
+
+.cut {
+  clip-path: polygon(0 var(--bf-angle), 100% 0, 100% 100%, 0 100%);
+  margin-top: calc(var(--bf-angle) * -1);
+  padding-top: calc(var(--bf-section-y) + var(--bf-angle));
+}
+
+.inner {
+  max-width: var(--bf-max);
+  margin: 0 auto;
+  padding: 0 var(--bf-gutter);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bf-space-5) var(--bf-space-8);
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.headerText {
+  max-width: 52rem;
+}
+
+.title {
+  font-family: var(--bf-font-display);
+  font-weight: 800;
+  font-size: var(--bf-display-md);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--bf-text);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: var(--bf-space-5) 0 0;
+  font-size: var(--bf-text-xl);
+  line-height: 1.45;
+  color: var(--bf-text-muted);
+  max-width: 40rem;
+}
+
+.headerAside {
+  max-width: 100%;
+}
