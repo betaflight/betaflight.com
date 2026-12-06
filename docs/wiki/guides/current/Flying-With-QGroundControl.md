@@ -145,6 +145,8 @@ MAVProxy connects to the radio and forwards the link to QGroundControl, so you c
 
 `--heartbeat-rate=0` and `--nowait` stop all the MAVProxy heartbeats, including the one that MAVProxy sends when it starts. The flight controller tells ground stations apart by system ID only, and MAVProxy uses 255, the same as QGroundControl. Without `--heartbeat-rate=0`, MAVProxy keeps the GCS failsafe from starting when QGroundControl stops. Without `--nowait`, the flight controller can lock to MAVProxy before QGroundControl connects. Then it ignores a QGroundControl that uses a different system ID. MAVProxy still forwards the QGroundControl heartbeats.
 
+If QGroundControl uses a system ID other than 255, add `--source-system=<ID>` with the QGroundControl system ID to the MAVProxy command. The flight controller stops a failsafe only for a command from the ground station that it locked to. A command from a different system ID does not stop the failsafe.
+
 ### In SITL
 
 Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SITL](/docs/development/autopilot/SITL_Autopilot_Testing_Gazebo). The SITL target includes everything that the build option adds. Each simulated UART is a TCP port: UART*n* is TCP 5760+_n_.
@@ -258,7 +260,7 @@ In AUTOPILOT, `ap_rx_loss_policy` applies first, for the GCS failsafe and for th
 - `CONTINUE`: the quad continues the mission, whatever `mavlink_gcs_fs_action` is. When the mission ends or stops, the failsafe action applies. With `GPS-RESCUE`, the quad lands at its current position instead.
 - `LAND`: the quad lands at its current position.
 
-The failsafe action is `mavlink_gcs_fs_action`, or `failsafe_procedure` when it is `OFF`.
+The failsafe action depends on which failsafe starts. The GCS failsafe uses `mavlink_gcs_fs_action`. The receiver failsafe uses `failsafe_procedure`, also when `mavlink_gcs_fs_action` is not `OFF`. If the sticks stop before the GCS failsafe starts, the receiver failsafe starts and `failsafe_procedure` applies.
 
 ## Parameters
 
