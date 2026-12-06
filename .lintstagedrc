@@ -1,7 +1,7 @@
 {
     "**/*.{tsx,js}": [
         "prettier --write --ignore-unknown",
-        "eslint --fix --ext .tsx,.js"
+        "eslint --fix"
     ],
     "**/*.{html,md,mdx,less,css,json}": ["prettier --write --ignore-unknown"],
     "**/*.{md,mdx}": ["node tools/check_file_names.mjs", "node tools/check_title_case.mjs"],
