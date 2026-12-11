@@ -210,7 +210,7 @@ The following example shows how to configure the serial ports for receiver, GPS 
 #define GPS_UART SERIAL_PORT_UART4
 ```
 
-`SERIAL_PORT_UARTn` exists for every port, and `SERIAL_PORT_USARTn` exists only for USART peripherals (1, 2, 3, 6, 7, 8, 10).
+`SERIAL_PORT_USARTn` exists for USART peripherals 1, 2, 3, 6, 7, 8, and 10. `SERIAL_PORT_UARTn` exists for UART peripherals 4, 5, and 9.
 
 :::note
 
