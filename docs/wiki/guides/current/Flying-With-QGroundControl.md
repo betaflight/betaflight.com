@@ -120,7 +120,7 @@ When no source sends sticks, the flight controller makes neutral sticks with low
 
 If QGroundControl stops while the quad flies on these neutral sticks, the neutral sticks continue until the GCS failsafe starts. This does not apply when `mavlink_gcs_fs_action` is `OFF`. Refer to [GCS Failsafe](#gcs-failsafe).
 
-In ANGLE, HORIZON and ACRO the quad needs a stick source. If the sticks stop in these modes, the receiver failsafe starts.
+In ANGLE, HORIZON and ACRO the quad needs a stick source. Without one, the ground station cannot arm the quad in these modes, and the flight controller sends "Arming denied: no stick input". To take off on QGroundControl alone, send the take-off command, which arms the quad. Refer to [Fly](#fly). If the sticks stop in these modes in flight, the receiver failsafe starts.
 
 :::note
 
@@ -172,7 +172,7 @@ Build SITL and start it with a simulator. Refer to [Testing the Autopilot in SIT
 
 | Action                           | MAVProxy command                                                                   |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
-| Arm                              | `arm throttle`                                                                     |
+| Arm (needs a stick source)       | `arm throttle`                                                                     |
 | Change the flight mode           | `long DO_SET_MODE 1 <mode>`                                                        |
 | Take off to 10 m above home      | `command_int GLOBAL_RELATIVE_ALT NAV_TAKEOFF 0 0 0 0 0 0 2147483647 2147483647 10` |
 | Go to a point at 20 m above home | `command_int GLOBAL_RELATIVE_ALT DO_REPOSITION 0 0 -1 1 0 nan <lat> <lon> 20`      |
@@ -190,25 +190,24 @@ Do not use the MAVProxy `takeoff` command. The flight controller reads its altit
 
 ## Fly
 
-1. Arm from QGroundControl or MAVProxy. The flight controller arms only if all arming checks pass, the same as with a transmitter.
-2. Send a take-off command with a target altitude. The quad climbs in place and then holds its position.
-3. Fly with the commands in the table below.
-4. Send a land command or RTL. When the quad lands, it disarms.
+1. Send a take-off command with a target altitude. The flight controller arms the quad, if all arming checks pass, the same as with a transmitter. When the position is ready, the quad climbs in place and then holds its position.
+2. Fly with the commands in the table below.
+3. Send a land command or RTL. When the quad lands, it disarms.
 
-You cannot arm while ALT HOLD, POS HOLD or AUTOPILOT is on. Arm first, then take off.
+With a stick source, you can also arm first from QGroundControl or MAVProxy, then take off. You cannot select ALT HOLD, POS HOLD or AUTOPILOT while the quad is disarmed. If you select ALT HOLD or POS HOLD on the ground, the quad self-levels until you raise the throttle.
 
-| Command                               | What the quad does                                                                                                                                                                       |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NAV_TAKEOFF`                         | Climbs in place to the altitude, then holds. The quad must be armed and on the ground, with a GPS fix and a home position. The altitude must be at least 1 m above the current altitude. |
-| `DO_REPOSITION`                       | Flies to the point and holds there (go to). With no altitude, it keeps its altitude. Parameter 1 sets the speed.                                                                         |
-| `DO_ORBIT`                            | Flies a circle around the point. Parameter 1 is the radius. Parameter 4 is the number of turns (0 is no limit).                                                                          |
-| `DO_PAUSE_CONTINUE`                   | 0 stops and holds at the current position. 1 continues the mission from the waypoint where it stopped.                                                                                   |
-| `MISSION_START`                       | Starts the uploaded mission. Parameter 1 is the first item. On the ground, the mission must start with a take-off item.                                                                  |
-| `DO_CHANGE_SPEED`                     | Parameter 2 sets the speed in m/s for the current leg and the legs after it.                                                                                                             |
-| `NAV_LAND`                            | Lands at the point, or here if there is no point, then disarms.                                                                                                                          |
-| `NAV_RETURN_TO_LAUNCH`                | Flies home with GPS rescue.                                                                                                                                                              |
-| `DO_SET_MODE`, `DO_SET_STANDARD_MODE` | Changes the flight mode. Refer to [Flight Modes](#flight-modes).                                                                                                                         |
-| `COMPONENT_ARM_DISARM`                | Arms or disarms. Param 2 = 21196 disarms immediately, also in flight.                                                                                                                    |
+| Command                               | What the quad does                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NAV_TAKEOFF`                         | Climbs in place to the altitude, then holds. The quad must be on the ground, with a GPS fix that can set the home position. If the quad is disarmed, the command arms it, and the climb starts when the position is ready. If the position is not ready in 5 seconds, the quad disarms and the flight controller sends "Takeoff aborted: no position". The altitude must be at least 1 m above the current altitude. |
+| `DO_REPOSITION`                       | Flies to the point and holds there (go to). With no altitude, it keeps its altitude. Parameter 1 sets the speed.                                                                                                                                                                                                                                                                                                     |
+| `DO_ORBIT`                            | Flies a circle around the point. Parameter 1 is the radius. Parameter 4 is the number of turns (0 is no limit).                                                                                                                                                                                                                                                                                                      |
+| `DO_PAUSE_CONTINUE`                   | 0 stops and holds at the current position. 1 continues the mission from the waypoint where it stopped.                                                                                                                                                                                                                                                                                                               |
+| `MISSION_START`                       | Starts the uploaded mission. Parameter 1 is the first item. On the ground, the mission must start with a take-off item, and the command arms the quad as `NAV_TAKEOFF` does.                                                                                                                                                                                                                                         |
+| `DO_CHANGE_SPEED`                     | Parameter 2 sets the speed in m/s for the current leg and the legs after it.                                                                                                                                                                                                                                                                                                                                         |
+| `NAV_LAND`                            | Lands at the point, or here if there is no point, then disarms.                                                                                                                                                                                                                                                                                                                                                      |
+| `NAV_RETURN_TO_LAUNCH`                | Flies home with GPS rescue.                                                                                                                                                                                                                                                                                                                                                                                          |
+| `DO_SET_MODE`, `DO_SET_STANDARD_MODE` | Changes the flight mode. Refer to [Flight Modes](#flight-modes).                                                                                                                                                                                                                                                                                                                                                     |
+| `COMPONENT_ARM_DISARM`                | Arms or disarms. Arming needs a stick source. Param 2 = 21196 disarms immediately, also in flight.                                                                                                                                                                                                                                                                                                                   |
 
 All altitudes are above mean sea level (AMSL) inside the flight controller. A command in a frame relative to home is changed to AMSL with the home altitude.
 
@@ -221,8 +220,8 @@ A mission that you upload from QGroundControl becomes the flight plan. Refer to 
 | Acro      | 0      | Yes        | Needs a stick source.                                       |
 | Angle     | 1      | Yes        | Needs a stick source.                                       |
 | Horizon   | 2      | Yes        | Needs a stick source.                                       |
-| Alt Hold  | 3      | Yes        |                                                             |
-| Pos Hold  | 4      | Yes        |                                                             |
+| Alt Hold  | 3      | Yes        | On the ground, self-levels until the throttle is raised.    |
+| Pos Hold  | 4      | Yes        | On the ground, self-levels until the throttle is raised.    |
 | Autopilot | 5      | Yes        | Flies the mission.                                          |
 | RTL       | 6      | Yes        | GPS rescue.                                                 |
 | Failsafe  | 7      | No         | Shows that a failsafe is active.                            |
